@@ -8,8 +8,10 @@
 * [Spark常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * [Spark配置详解](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
 * [PySpark Python版本支持](https://github.com/aliyun/MaxCompute-Spark/wiki/12.-PySpark-python%E7%89%88%E6%9C%AC%E6%94%AF%E6%8C%81)
+* SparkStreaming
+  + [Streaming读写Kafka](https://github.com/aliyun/MaxCompute-Spark/wiki/12.-Streaming%E8%AF%BB%E5%86%99kafka)
+  + [Streaming读写LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-Streaming%E8%AF%BB%E5%86%99LogHub)
+  + [Streaming读写DataHub](https://github.com/aliyun/MaxCompute-Spark/wiki/11.-Streaming%E8%AF%BB%E5%86%99DataHub)
 * 阿里云服务接入
-  + [Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
   + [VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-VPC-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
-  + [LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-LogHub-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
-  + [DataHub](https://github.com/aliyun/MaxCompute-Spark/wiki/11.-DataHub-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
+  + [Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
