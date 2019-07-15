@@ -9,6 +9,7 @@
 * [Spark配置详解](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
 * [PySpark Python版本支持](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-python%E7%89%88%E6%9C%AC%E6%94%AF%E6%8C%81)
 * [Spark Zeppelin支持](https://github.com/aliyun/MaxCompute-Spark/wiki/14.-MaxCompute-Spark%E6%94%AF%E6%8C%81%E4%BA%A4%E4%BA%92%E5%BC%8FZeppelin)
+* [Client模式](https://github.com/aliyun/MaxCompute-Spark/wiki/16.-Client%E6%A8%A1%E5%BC%8F)
 * SparkStreaming
   + [Streaming读写Kafka](https://github.com/aliyun/MaxCompute-Spark/wiki/12.-Streaming%E8%AF%BB%E5%86%99kafka)
   + [Streaming读写LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-Streaming%E8%AF%BB%E5%86%99LogHub)
