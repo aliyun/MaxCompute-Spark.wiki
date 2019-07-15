@@ -13,6 +13,7 @@
   + [Streaming读写Kafka](https://github.com/aliyun/MaxCompute-Spark/wiki/12.-Streaming%E8%AF%BB%E5%86%99kafka)
   + [Streaming读写LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-Streaming%E8%AF%BB%E5%86%99LogHub)
   + [Streaming读写DataHub](https://github.com/aliyun/MaxCompute-Spark/wiki/11.-Streaming%E8%AF%BB%E5%86%99DataHub)
+  + [Streaming作业监控报警](https://github.com/aliyun/MaxCompute-Spark/wiki/15.-Streaming%E4%BD%9C%E4%B8%9A%E7%9B%91%E6%8E%A7%E6%8A%A5%E8%AD%A6)
 * 阿里云服务接入
   + [VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-VPC-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
   + [Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
