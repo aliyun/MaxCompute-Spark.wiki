@@ -2,6 +2,8 @@
 
 * [MaxCompute Spark概述](https://github.com/aliyun/MaxCompute-Spark/wiki/01.-MaxCompute-Spark%E6%A6%82%E8%BF%B0)
 * [搭建开发环境](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E6%90%AD%E5%BB%BA%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83)
+  + [使用Spark客户端提交任务](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E6%90%AD%E5%BB%BA%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83)
+  + [使用DataWorks提交任务](https://github.com/aliyun/MaxCompute-Spark/wiki/17.-Spark-on-Dataworks)
 * [应用开发示例](https://github.com/aliyun/MaxCompute-Spark/wiki/03.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
 * [运行模式](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E8%BF%90%E8%A1%8C%E6%A8%A1%E5%BC%8F)
 * [作业诊断](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
