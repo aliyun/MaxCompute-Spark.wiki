@@ -6,8 +6,8 @@
   + [Spark客户端（Yarn-Cluster）](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8F%90%E4%BA%A4%E4%BB%BB%E5%8A%A1(Yarn-Cluster%E6%A8%A1%E5%BC%8F))
   + [Spark客户端（Local模式）](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8F%90%E4%BA%A4%E4%BB%BB%E5%8A%A1(Local%E6%A8%A1%E5%BC%8F))
   + [使用DataWorks Spark节点](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-Spark-on-Dataworks)
-* [Spark配置详解](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
-* [应用开发示例](https://github.com/aliyun/MaxCompute-Spark/wiki/03.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
+* [Spark配置详解](https://github.com/aliyun/MaxCompute-Spark/wiki/03.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
+* [应用开发示例](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
 * [作业诊断](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
 * Spark常见问题
   + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
