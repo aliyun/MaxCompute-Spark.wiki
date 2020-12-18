@@ -10,7 +10,7 @@
 * [作业诊断](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
 * [Spark常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * [Spark配置详解](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
-* [PySpark Python版本和依赖支持](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81/70f8ea8fc35ee3dbae379373a096c53f119321da)
+* [PySpark Python版本和依赖支持](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
 * [Spark on Dataworks](https://github.com/aliyun/MaxCompute-Spark/wiki/17.-Spark-on-Dataworks)
 * [Spark Zeppelin支持](https://github.com/aliyun/MaxCompute-Spark/wiki/14.-MaxCompute-Spark%E6%94%AF%E6%8C%81%E4%BA%A4%E4%BA%92%E5%BC%8FZeppelin)
 * [Client模式](https://github.com/aliyun/MaxCompute-Spark/wiki/16.-Client%E6%A8%A1%E5%BC%8F)
