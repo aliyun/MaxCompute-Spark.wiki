@@ -12,9 +12,8 @@
 * Spark常见问题
   + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
-  + [作业迁移注意事项](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
-  + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/18.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
+  + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
   + [PySpark Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [其他常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * SparkStreaming
