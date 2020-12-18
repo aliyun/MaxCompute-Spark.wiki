@@ -9,10 +9,13 @@
 * [Spark配置详解](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
 * [应用开发示例](https://github.com/aliyun/MaxCompute-Spark/wiki/03.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
 * [作业诊断](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
-* [Spark常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+* [Spark常见问题]
+  + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
+  + [引用外部资源的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/18.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
-  + [PySpark Python版本问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
+  + [PySpark Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
+  + [其他常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * SparkStreaming
   + [Streaming读写Kafka](https://github.com/aliyun/MaxCompute-Spark/wiki/12.-Streaming%E8%AF%BB%E5%86%99kafka)
   + [Streaming读写LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-Streaming%E8%AF%BB%E5%86%99LogHub)
