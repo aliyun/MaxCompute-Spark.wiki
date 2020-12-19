@@ -26,5 +26,5 @@
   + [访问VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-VPC-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
   + [访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
 * 其他运行模式
-  + [Spark Zeppelin支持](https://github.com/aliyun/MaxCompute-Spark/wiki/14.-MaxCompute-Spark%E6%94%AF%E6%8C%81%E4%BA%A4%E4%BA%92%E5%BC%8FZeppelin)
-  + [Client模式](https://github.com/aliyun/MaxCompute-Spark/wiki/16.-Client%E6%A8%A1%E5%BC%8F)
+  + [Spark Zeppelin支持](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-MaxCompute-Spark%E6%94%AF%E6%8C%81%E4%BA%A4%E4%BA%92%E5%BC%8FZeppelin)
+  + [Client模式](https://github.com/aliyun/MaxCompute-Spark/wiki/11.-Client%E6%A8%A1%E5%BC%8F)
