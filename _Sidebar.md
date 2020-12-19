@@ -10,7 +10,7 @@
 * [应用开发示例](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
 * [作业诊断](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
 * Spark常见问题
-  + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
+  + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%B5%84%E6%BA%90%E7%94%B3%E8%AF%B7%E9%97%AE%E9%A2%98)
   + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
