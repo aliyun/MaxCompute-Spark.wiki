@@ -28,3 +28,4 @@
 * 其他运行模式
   + [Spark Zeppelin支持](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-MaxCompute-Spark%E6%94%AF%E6%8C%81%E4%BA%A4%E4%BA%92%E5%BC%8FZeppelin)
   + [Client模式](https://github.com/aliyun/MaxCompute-Spark/wiki/11.-Client%E6%A8%A1%E5%BC%8F)
+* github图片无法访问
