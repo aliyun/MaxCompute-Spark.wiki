@@ -16,6 +16,7 @@
   + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
   + [访问VPC和OSS的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%AE%BF%E9%97%AEVPC%E5%92%8COSS%E7%9A%84%E9%97%AE%E9%A2%98)
   + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
+  + [自定义Log4j2问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-MaxCompute-Spark%E6%97%A5%E5%BF%97%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
   + [PySpark Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [其他常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * SparkStreaming
@@ -23,7 +24,6 @@
   + [Streaming读写LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Streaming%E8%AF%BB%E5%86%99LogHub)
   + [Streaming读写DataHub](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Streaming%E8%AF%BB%E5%86%99DataHub)
   + [Streaming作业监控报警](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Streaming%E4%BD%9C%E4%B8%9A%E7%9B%91%E6%8E%A7%E6%8A%A5%E8%AD%A6)
-  + [自定义Log4j2问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-MaxCompute-Spark%E6%97%A5%E5%BF%97%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 * 阿里云服务接入
   + [访问VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-VPC-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
   + [访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
