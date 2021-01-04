@@ -23,6 +23,7 @@
   + [Streaming读写LogHub](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Streaming%E8%AF%BB%E5%86%99LogHub)
   + [Streaming读写DataHub](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Streaming%E8%AF%BB%E5%86%99DataHub)
   + [Streaming作业监控报警](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Streaming%E4%BD%9C%E4%B8%9A%E7%9B%91%E6%8E%A7%E6%8A%A5%E8%AD%A6)
+  + [自定义Log4j2问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-MaxCompute-Spark%E6%97%A5%E5%BF%97%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 * 阿里云服务接入
   + [访问VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-VPC-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
   + [访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
