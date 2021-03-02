@@ -15,6 +15,7 @@
   + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E5%BC%95%E7%94%A8%E5%A4%96%E9%83%A8%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
   + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
   + [访问VPC和OSS的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%AE%BF%E9%97%AEVPC%E5%92%8COSS%E7%9A%84%E9%97%AE%E9%A2%98)
+  + [ENI专线迁移问题](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-ENI%E4%B8%93%E7%BA%BF%E8%AE%BF%E9%97%AEVPC%E8%BF%81%E7%A7%BB%E6%8C%87%E5%8D%97)
   + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
   + [自定义Log4j2问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-MaxCompute-Spark%E6%97%A5%E5%BF%97%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
   + [PySpark Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
