@@ -2,6 +2,7 @@
 
 * [MaxCompute Spark概述](https://github.com/aliyun/MaxCompute-Spark/wiki/01.-MaxCompute-Spark%E6%A6%82%E8%BF%B0)
 * 功能发布
+  + Spark 3.1.1
 * 搭建开发环境
   + [运行模式](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E8%BF%90%E8%A1%8C%E6%A8%A1%E5%BC%8F)
   + [Spark客户端（Yarn-Cluster）](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8F%90%E4%BA%A4%E4%BB%BB%E5%8A%A1(Yarn-Cluster%E6%A8%A1%E5%BC%8F))
