@@ -12,6 +12,7 @@
 * [作业诊断](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
 * Spark常见问题
   + [Spark 2.4.5使用注意事项](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark-2.4.5-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
+  + [Spark 3.1.1使用注意事项](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark-3.1.1-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
   + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%B5%84%E6%BA%90%E7%94%B3%E8%AF%B7%E9%97%AE%E9%A2%98)
   + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E5%BC%95%E7%94%A8%E5%A4%96%E9%83%A8%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
   + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
