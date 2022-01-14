@@ -24,6 +24,7 @@
   + [自定义Log4j2问题](https://github.com/aliyun/MaxCompute-Spark/wiki/13.-MaxCompute-Spark%E6%97%A5%E5%BF%97%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
   + [PySpark Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
   + [PySpark 访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E8%AE%BF%E9%97%AE-Oss)
+  + [PySpark 使用开源机器学习库](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E4%BD%BF%E7%94%A8mmlspark%E5%92%8Canalytics-zoo)
   + [PySpark 常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
   + [其他常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * SparkStreaming
