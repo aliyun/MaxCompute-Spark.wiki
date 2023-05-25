@@ -1,4 +1,3 @@
-![](resources/dingtalk-share.jpg)
 
 * [MaxCompute Spark概述](https://github.com/aliyun/MaxCompute-Spark/wiki/01.-MaxCompute-Spark%E6%A6%82%E8%BF%B0)
 * 功能发布
