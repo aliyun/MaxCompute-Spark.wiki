@@ -33,5 +33,4 @@
   + [使用Jindo-sdk 访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Jindo-sdk%E6%8E%A5%E5%85%A5%E8%AF%B4%E6%98%8E)
 * 其他运行模式
   + [Spark Zeppelin支持](https://github.com/aliyun/MaxCompute-Spark/wiki/10.-MaxCompute-Spark%E6%94%AF%E6%8C%81%E4%BA%A4%E4%BA%92%E5%BC%8FZeppelin)
-  + [Client模式](https://github.com/aliyun/MaxCompute-Spark/wiki/11.-Client%E6%A8%A1%E5%BC%8F)
 * [Github图片无法显示的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/12.-Github%E5%9B%BE%E7%89%87%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE%E7%9A%84%E9%97%AE%E9%A2%98)
