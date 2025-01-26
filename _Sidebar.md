@@ -26,7 +26,6 @@
   + PySpark问题
     + [Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
     + [使用开源机器学习库](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E4%BD%BF%E7%94%A8mmlspark%E5%92%8Canalytics-zoo)
-    + [常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
   + 作业运行时问题
     + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%B5%84%E6%BA%90%E7%94%B3%E8%AF%B7%E9%97%AE%E9%A2%98)
     + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E5%BC%95%E7%94%A8%E5%A4%96%E9%83%A8%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
