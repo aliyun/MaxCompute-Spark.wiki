@@ -25,7 +25,6 @@
   + [PySpark 访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E8%AE%BF%E9%97%AE-Oss)
   + [PySpark 使用开源机器学习库](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E4%BD%BF%E7%94%A8mmlspark%E5%92%8Canalytics-zoo)
   + [PySpark 常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
-  + [读取ACID表问题](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AF%BB%E5%8F%96ACID%E8%A1%A8%E9%97%AE%E9%A2%98)
   + [其他常见问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * 阿里云服务接入
   + [访问VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-VPC-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
