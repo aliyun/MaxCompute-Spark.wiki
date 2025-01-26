@@ -28,7 +28,7 @@
     + [使用开源机器学习库](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-%E4%BD%BF%E7%94%A8mmlspark%E5%92%8Canalytics-zoo)
   + 作业运行时问题
     + [资源申请问题](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%B5%84%E6%BA%90%E7%94%B3%E8%AF%B7%E9%97%AE%E9%A2%98)
-    + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E5%BC%95%E7%94%A8%E5%A4%96%E9%83%A8%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
+    + [引用外部文件的问题](https://github.com/aliyun/MaxCompute-Spark/wiki/%E5%BC%95%E7%94%A8%E5%A4%96%E9%83%A8%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
     + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
     + [Java/Scala类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
   + [其他问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
