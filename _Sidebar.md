@@ -1,7 +1,7 @@
 
 * 快速开始
   + 使用Spark客户端
-    + [客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%B8%8B%E8%BD%BD%E5%AE%A2%E6%88%B7%E7%AB%AF)
+    + [客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
     + [本地模式调试](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%BC%8F%E8%B0%83%E8%AF%95)
     + [集群模式运行](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8F%90%E4%BA%A4%E9%9B%86%E7%BE%A4%E4%BB%BB%E5%8A%A1)
   + 使用DataWorks Spark
