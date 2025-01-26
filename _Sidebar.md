@@ -1,4 +1,4 @@
-
+* 功能发布
 * 快速开始
   + 使用Spark客户端
     + [客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
@@ -14,7 +14,6 @@
   + [通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/03.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
   + [Spark 3.x](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark-3.1.1-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
   + [Spark 2.4](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark-2.4.5-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
-  + [Spark 2.3]()
 * 作业诊断
   + [LogView](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
   + [SparkUI]()
@@ -32,4 +31,3 @@
     + [运行时OOM问题](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
     + [类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
   + [其他问题](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
-* 功能发布
