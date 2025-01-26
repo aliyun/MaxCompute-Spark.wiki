@@ -8,7 +8,7 @@
 在spark-defaults.conf或Dataworks配置项中提加以下配置项
 ```
 spark.hadoop.odps.cupid.eni.enable = true
-# 配置格式为region:vpcid，其中vpcid就是前面打通ENI专线的那个vpcid
+# 配置格式为region:vpcid，vpcid为步骤1开通专线直连时使用的目标vpcid
 spark.hadoop.odps.cupid.eni.info = regionid:vpc-**********
 ```
 
