@@ -20,7 +20,7 @@
   + [SparkUI]()
 * 常见问题
   + 访问外部服务
-    + [访问阿里云Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
+    + [访问阿里云Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91OSS)
     + [使用Jindo-sdk 访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Jindo-sdk%E6%8E%A5%E5%85%A5%E8%AF%B4%E6%98%8E)
     + [访问VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AEVPC)
     + [访问公网](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E5%85%AC%E7%BD%91)
