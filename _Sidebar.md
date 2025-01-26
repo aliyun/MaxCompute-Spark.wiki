@@ -22,7 +22,7 @@
   + 访问外部服务
     + [访问阿里云Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
     + [使用Jindo-sdk 访问Oss](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Jindo-sdk%E6%8E%A5%E5%85%A5%E8%AF%B4%E6%98%8E)
-    + [ENI专线迁移问题](https://github.com/aliyun/MaxCompute-Spark/wiki/09.-ENI%E4%B8%93%E7%BA%BF%E8%AE%BF%E9%97%AEVPC%E8%BF%81%E7%A7%BB%E6%8C%87%E5%8D%97)
+    + [访问VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AEVPC)
     + [访问公网](https://github.com/aliyun/MaxCompute-Spark/wiki/08.-Oss-Access%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E)
   + PySpark问题
     + [Python版本和依赖](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81)
