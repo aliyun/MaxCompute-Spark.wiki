@@ -14,7 +14,7 @@ MaxCompute Spark是MaxCompute提供的兼容开源的Spark计算服务。它在�
 > 遵循MaxCompute项目的权限体系，在用户权限范围内安全地查询数据。
 
 * 与开源系统相同的使用体验
-> 提供原生的开源实时Spark UI和查询历史日志的功能
+> 提供原生的开源实时Spark UI和查询历史日志的功能。
 
 # 约束与限制
 
@@ -29,4 +29,4 @@ MaxCompute Spark是MaxCompute提供的兼容开源的Spark计算服务。它在�
 不支持以下场景：
 
 * 交互式类需求Spark-Shell、Spark-SQL-Shell、PySpark-Shell等
-* 访问Maxcompute外部表，函数和UDF
+* 访问MaxCompute外部表，函数和UDF
