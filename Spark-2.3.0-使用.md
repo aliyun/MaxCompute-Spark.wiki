@@ -1,3 +1,6 @@
+## Spark 2.3.0 使用
+Spark 2.3.0 功能不再迭代，请优先使用Spark 3 以上版本！
+
 ## Spark 2.3.0 参数配置
 
 * `spark.sql.catalogImplementation`
