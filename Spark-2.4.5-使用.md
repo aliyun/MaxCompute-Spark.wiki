@@ -10,7 +10,7 @@ spark.hadoop.odps.spark.libs.public.enable=true
 spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
 ```
 
-* 注意：Spark 2.4.5 功能不再迭代，请优先使用Spark 3 以上版本！
+* 注意：请优先使用Spark 3 以上版本！
 
 ## Spark 2.4.5 参数配置
 
