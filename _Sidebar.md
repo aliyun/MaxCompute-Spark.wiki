@@ -16,8 +16,8 @@
   + [Spark 2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.4.5-%E4%BD%BF%E7%94%A8)
   + [Spark 2.3.0](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.3.0-%E4%BD%BF%E7%94%A8)
 * 作业诊断
-  + [LogView](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
-  + [SparkUI]()
+  + [LogView](https://github.com/aliyun/MaxCompute-Spark/wiki/LogView)
+  + [SparkUI](https://github.com/aliyun/MaxCompute-Spark/wiki/SparkUI%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
 * 常见问题
   + 访问外部服务
     + [访问阿里云VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91VPC)
