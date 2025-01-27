@@ -11,9 +11,11 @@
   + [Java/Scala](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
   + [PySpark](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
 * 配置详解
-  + [通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/03.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
-  + [Spark 3.x](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark-3.1.1-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
-  + [Spark 2.4](https://github.com/aliyun/MaxCompute-Spark/wiki/06.-Spark-2.4.5-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
+  + [通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE)
+  + [Spark 3.4.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.4.2-%E4%BD%BF%E7%94%A8)
+  + [Spark 3.1.1](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.1.1-%E4%BD%BF%E7%94%A8)
+  + [Spark 2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.4.5-%E4%BD%BF%E7%94%A8)
+  + [Spark 2.3.0](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.3.0-%E4%BD%BF%E7%94%A8)
 * 作业诊断
   + [LogView](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
   + [SparkUI]()
