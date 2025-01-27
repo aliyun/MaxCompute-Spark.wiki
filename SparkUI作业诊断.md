@@ -16,7 +16,7 @@
 * 点击environment tab确认设置的spark参数是否全部正确
   ![image8](resources/jobview-2.jpg)
 
-* 点击executors tab重点关注是否有`Dead节点`及`Thread Dump`，
+* 点击executors tab重点关注是否有`Dead节点`及`Thread Dump`
   ![image9](resources/sparkui-1.jpg)
 
 * 点击StdOut按钮可以看到节点结果输出
