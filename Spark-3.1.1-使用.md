@@ -15,7 +15,6 @@ spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/p
 ```
 
 ## Spark 3.1.1 参数配置
-
 * `spark.sql.defaultCatalog`
   + **配置值** `odps`
 * `spark.sql.catalog.odps`
@@ -24,6 +23,9 @@ spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/p
   + **配置值** `dynamic`
 * `spark.sql.extensions`
   + **配置值** `org.apache.spark.sql.execution.datasources.v2.odps.extension.OdpsExtensions`
+* `spark.sql.catalog.odps.enableNamespaceSchema`
+  + **默认值** `false`
+  + **配置说明**  `如果MaxCompute项目开启三层模型，需要设置为true`
 * `spark.sql.catalog.odps.enableVectorizedReader`
   + **默认值** `true`
   + **配置说明**  `开启向量化读`
