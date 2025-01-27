@@ -7,8 +7,8 @@
   + 使用DataWorks Spark
     + [节点配置](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks)
 * 开发示例
-  + [Java/Scala](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
-  + [PySpark](https://github.com/aliyun/MaxCompute-Spark/wiki/04.-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E7%A4%BA%E4%BE%8B)
+  + [Java/Scala](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala%E7%A4%BA%E4%BE%8B)
+  + [PySpark](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark%E7%A4%BA%E4%BE%8B)
 * 配置详解
   + [通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE)
   + [Spark 3.4.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.4.2-%E4%BD%BF%E7%94%A8)
