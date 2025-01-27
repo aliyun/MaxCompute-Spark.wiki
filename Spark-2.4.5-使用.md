@@ -1,17 +1,15 @@
-## 如何使用Spark 2.4.5提交作业
-* 直接使用Yarn-cluster模式在本地提交任务, 添加 spark.hadoop.odps.spark.libs.public.enable=true和spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0 这两个参数可以加速包上传速度
+## Spark 2.4.5 使用
+* Spark 2.4.5 功能不再迭代，请优先使用Spark 3 以上版本！
 
-* 或在Dataworks中配置参数 spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
-
-## Spark 2.4.5 使用变化
-* 如果使用Yarn-cluster模式在本地提交任务，需要新增环境变量 export HADOOP_CONF_DIR=$SPARK_HOME/conf
-
-* 如果使用local模式进行调试，需要在$SPARK_HOME/conf目录下新建odps.conf文件，并添加以下配置：
+* 使用Yarn-cluster模式在本地提交任务，添加以下参数指定版本
 ```
-odps.project.name = 
-odps.access.id = 
-odps.access.key =
-odps.end.point =
+spark.hadoop.odps.spark.libs.public.enable=true
+spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
+```
+
+* 使用Dataworks提交任务，添加以下参数指定版本
+```
+spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
 ```
 
 ## Spark 2.4.5 参数配置
