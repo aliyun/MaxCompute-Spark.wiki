@@ -1,6 +1,4 @@
 ## Spark 2.4.5 使用
-* Spark 2.4.5 功能不再迭代，请优先使用Spark 3 以上版本！
-
 * 使用Yarn-cluster模式在本地提交任务，添加以下参数指定版本
 ```
 spark.hadoop.odps.spark.libs.public.enable=true
@@ -11,6 +9,8 @@ spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
 ```
 spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
 ```
+
+* 注意：Spark 2.4.5 功能不再迭代，请优先使用Spark 3 以上版本！
 
 ## Spark 2.4.5 参数配置
 
