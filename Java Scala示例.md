@@ -16,7 +16,7 @@ cd /path/to/MaxCompute-Spark/spark-3.x
 mvn clean package
 
 cd $SPARK_HOME
-bin/spark-submit --master yarn-cluster --class \
+bin/spark-submit --class \
     com.aliyun.odps.spark.examples.WordCount \
     /path/to/MaxCompute-Spark/spark-3.x/target/spark-examples_2.12-1.0.0-SNAPSHOT-shaded.jar
 ```
@@ -31,7 +31,7 @@ cd /path/to/MaxCompute-Spark/spark-3.x
 mvn clean package
 
 cd $SPARK_HOME
-bin/spark-submit --master yarn-cluster --class \
+bin/spark-submit --class \
     com.aliyun.odps.spark.examples.graphx.PageRank \
     /path/to/MaxCompute-Spark/spark-3.x/target/spark-examples_2.12-1.0.0-SNAPSHOT-shaded.jar
 ```
@@ -46,14 +46,14 @@ cd /path/to/MaxCompute-Spark/spark-3.x
 mvn clean package
 
 cd $SPARK_HOME
-bin/spark-submit --master yarn-cluster --class \
+bin/spark-submit --class \
     com.aliyun.odps.spark.examples.sparksql.SparkSQL \
     /path/to/MaxCompute-Spark/spark-3.x/target/spark-examples_2.12-1.0.0-SNAPSHOT-shaded.jar
 ```
 
 <h3 id="4">阿里云OSS</h3>
 
-OSS依赖请参考 [访问阿里云OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91OSS)
+添加OSS依赖请参考 [访问阿里云OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91OSS)
 
 [详细代码](https://github.com/aliyun/MaxCompute-Spark/blob/master/spark-3.x/src/main/scala/com/aliyun/odps/spark/examples/oss/JindoFsDemo.scala)
 提交方式
@@ -63,7 +63,7 @@ cd /path/to/MaxCompute-Spark/spark-3.x
 mvn clean package
 
 cd $SPARK_HOME
-bin/spark-submit --master yarn-cluster --class \
+bin/spark-submit --class \
     com.aliyun.odps.spark.examples.oss.JindoFsDemo \
     /path/to/MaxCompute-Spark/spark-3.x/target/spark-examples_2.12-1.0.0-SNAPSHOT-shaded.jar \
     ${oss-bucket} ${oss-path}
