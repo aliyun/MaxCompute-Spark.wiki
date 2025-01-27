@@ -1,12 +1,12 @@
 ## Spark 2.4.5 使用
-* 使用Spark客户端提交任务，添加以下参数指定版本
+* 使用Dataworks提交任务，添加以下参数指定版本
 ```
-spark.hadoop.odps.spark.libs.public.enable=true
 spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
 ```
 
-* 使用Dataworks提交任务，添加以下参数指定版本
+* 使用Spark客户端提交任务，添加以下参数指定版本
 ```
+spark.hadoop.odps.spark.libs.public.enable=true
 spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
 ```
 
