@@ -31,14 +31,6 @@
   + **注意** 该jar包可能会被间接依赖，因此最好在打包之前检查并将该依赖排除
   
 #### 不能设置为provided的jar包
-* oss相关的jar包
-  + **举例** hadoop-fs-oss
-  + **说明** 该jar包属于第三方jar包，如果需要访问oss，需要打到用户jar包中
-
-* 流式相关的jar包
-  + **举例** streaming-lib
-  + **说明** 该jar包提供了一些spark streaming的接口来访问datahub和loghub，如果用户需要使用，则需要打到用户jar包中
-
 * 用户访问其他服务用到的jar包
   + **举例** 访问mysql等其他第三方服务需要用到的jar包
 
