@@ -1,10 +1,14 @@
 ## Spark 3.1.1 使用
 
-* 若使用集群模式从本地提交任务，需添加环境变量 export HADOOP_CONF_DIR=$SPARK_HOME/conf
+* 使用Dataworks提交任务，直接选择Spark 3.x即可
 
-* 若通过DataWorks平台提交任务，需选择Spark 3.x选项
+* 使用Spark客户端提交任务，添加以下参数指定版本
+```
+spark.hadoop.odps.spark.libs.public.enable=true
+spark.hadoop.odps.spark.version=spark-3.1.1-odps0.35.0
+```
 
-* 若使用集群模式提交PySpark作业，需添加以下参数使用Python3
+* 若使用集群模式运行PySpark作业，需添加以下参数使用Python3
 ```
 spark.hadoop.odps.cupid.resources = public.python-3.7.9-ucs4.tar.gz
 spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3
