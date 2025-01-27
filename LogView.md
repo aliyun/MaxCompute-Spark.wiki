@@ -14,15 +14,14 @@
   
 ### 利用LogView排查问题
 * 打开LogView，一般首先看Master Stderr/Stdout 报错，Master一般会包含关键性的错误
-  + 出现各种连接外部VPC或者OSS出现Time out
-  + 出现类或者方法找不到的问题
-  + 出现Executor连接失败，或找不到Chunk等错误，需要进一步查看Executor的报错，是否有OOM问题
+  + 出现连接外部服务出现Time out，需要参考[文档](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91VPC)检查任务配置。
+  + 出现类或者方法找不到的问题，需要参考[文档](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)检查作业打包。
+  + 出现Executor连接失败，或找不到Chunk等错误，需要进一步查看Executor的报错，是否有OOM问题，参考[文档](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
   + 出现System internal error相关的报错日志，可能是配置导致问题，也有可能是平台问题导致，可能需要转给开发进一步排查
 * 若Worker异常退出，在LogView中的状态为Failed，可以优先查看这些Worker的日志
 * 使用Sensor 查看资源使用情况：
   + Sensor提供了一种可视化的方式监控运行中的Spark进程，每个worker（Executor）及master（Driver）都具有各自的状态监控图，可以通过LogView中找到入口，如下图所示：
     ![image1](resources/logview1.jpg)
-
   + 打开Sensor之后，可以看到下图提供了Driver/Executor在其生命周期内的CPU和内存的使用情况：
      + cpu_plan/mem_plan（蓝线）代表了用户申请的CPU和内存计划量
      + 用户可以直观地从cpu_usage图中看出任务运行中的CPU利用率, 从memory_usage图中看出任务运行中的Memory利用率
