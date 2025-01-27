@@ -1,5 +1,5 @@
 ## Spark 2.3.0 使用
-* 使用Yarn-cluster模式在本地提交任务，添加以下参数指定版本
+* 使用Spark客户端提交任务，添加以下参数指定版本
 ```
 spark.hadoop.odps.spark.libs.public.enable=true
 spark.hadoop.odps.spark.version=spark-2.3.0-odps0.34.0
