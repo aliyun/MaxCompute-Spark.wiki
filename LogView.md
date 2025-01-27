@@ -2,27 +2,32 @@
 
 <h1 id="1">使用LogView工具诊断作业</h1>
 
-以`logview.odps.aliyun.com`开头的Url，称为LogView，这是MaxCompute自研的分布式作业Tracing工具，通过这个工具我们可以:
-
+以`logview.odps.aliyun.com`开头的Url，称为LogView，主要包含以下功能:
 * 获取该作业状态
 * 获取该作业各节点起停调度信息
+* 查看Driver以及每个Executor在运行时的内存和cpu使用情况
 * 获取该作业各节点的标准输入输出日志 (一般Spark结果输出建议打印到StdOut，Spark的log4j日志则默认输出到StdErr)
+  + Spark Driver节点日志对应于LogView Master StdOut/Stderr
+  + Spark Executor节点日志对应于LogView Worker StdOut/Stderr
   + 通过log插件打印的日志会显示在StdErr中
   + 通过System.out.println()输出到控制台的日志会显示在StdOut中
+  
+### 利用LogView排查问题
+* 打开LogView，一般首先看Master Stderr/Stdout 报错，Master一般会包含关键性的错误
+  + 出现各种连接外部VPC或者OSS出现Time out
+  + 出现类或者方法找不到的问题
+  + 出现Executor连接失败，或找不到Chunk等错误，需要进一步查看Executor的报错，是否有OOM问题
+  + 出现System internal error相关的报错日志，可能是配置导致问题，也有可能是平台问题导致，可能需要转给开发进一步排查
+* 若Worker异常退出，在LogView中的状态为Failed，可以优先查看这些Worker的日志
+* 使用Sensor 查看资源使用情况：
+  + Sensor提供了一种可视化的方式监控运行中的Spark进程，每个worker（Executor）及master（Driver）都具有各自的状态监控图，可以通过LogView中找到入口，如下图所示：
+    ![image1](resources/logview1.jpg)
 
-* **Logview 2.0包含Sensor功能，可以查看master以及每个worker在运行时的内存和cpu使用情况**
-
-* 打开Logview，可以在浏览器看到以下页面，有作业完成状态以及时间等信息
-![image1](resources/logview-1.jpg)
-
-* 点击Detail按钮可以查看作业进一步详情，master-0代表Spark Driver所在节点
-![image2](resources/logview-2.jpg)
-
-* 点击master-0按钮并选择All Tab可以看到Spark Driver节点的具体信息
-![image3](resources/logview-3.jpg)
-
-* 点击StdOut按钮可以看到节点结果输出
-![image4](resources/logview-4.jpg)
-
-* 点击StdErr按钮可以看到节点log4j日志
-![image5](resources/logview-5.jpg)
+  + 打开Sensor之后，可以看到下图提供了Driver/Executor在其生命周期内的CPU和内存的使用情况：
+     + cpu_plan/mem_plan（蓝线）代表了用户申请的CPU和内存计划量
+     + 用户可以直观地从cpu_usage图中看出任务运行中的CPU利用率, 从memory_usage图中看出任务运行中的Memory利用率
+    ![image2](resources/logview2.jpg)
+  + Memory Metrics
+     + mem_rss 代表了进程所占用了常驻内存，这部分内存也就是Spark任务运行所使用的实际内存，通常需要用户关注，如果该内存超过用户申请的内存量，就可能会发生OOM，导致Driver/Executor进程终止。此外，该曲线也可以用于指导用户进行内存优化，如果实际使用量远远小于用户申请量，则可以减少内存申请，极大化利用资源，降低成本。
+     + mem_cache（page_cache）用于将磁盘中的数据缓存到内存中，从而减少磁盘I/O操作，通常由系统进行管理，如果物理机内存充足，那么mem_cache可能会使用很多，用户可以不必关心该内存的分配和回收。
+     ![image2](resources/logview3.jpg)
