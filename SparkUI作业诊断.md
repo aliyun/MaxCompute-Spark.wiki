@@ -39,6 +39,6 @@ Spark UI提供了查看正在运行的任务及其状态的功能。在Executor�
   ![image13](resources/sparkui-3.jpg)
 
 * Executor执行线程通常如下
-  ![image14](resources/sparkui-3.jpg)
+  ![image14](resources/sparkui-4.jpg)
 
 
