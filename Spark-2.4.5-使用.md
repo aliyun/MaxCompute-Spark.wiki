@@ -31,7 +31,7 @@ spark.hadoop.odps.spark.version=spark-2.4.5-odps0.34.0
   + **默认值** `256m`
   + **配置说明**  `该配置可以用来调节读Maxcompute表的并发度，默认每个分区为256MB`
 * `spark.hadoop.odps.cupid.vnet.capacity`
-  + **默认值** `802`
+  + **默认值** `256`
   + **配置说明**  `该配置用于设置最大的instance数量，建议配置值为spark.executor.instances + 2，否则可能会遇到create virtual net failed错误。该参数需要设置到spark-defaults.conf或Dataworks配置项中`
 
 
