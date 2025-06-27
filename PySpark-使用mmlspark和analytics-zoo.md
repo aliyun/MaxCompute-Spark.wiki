@@ -9,6 +9,7 @@
 1. 在本地下载一个spark客户端
 
 2. 配置spark-defaults.conf，添加以下参数
+spark.master = local[*]
 spark.jars.repositories=https://mmlspark.azureedge.net/maven
 
 3. 使用local模式在本地执行以下命令：
