@@ -46,7 +46,30 @@ spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/p
     import pymysql
 ```
 
-### 3. 利用脚本一键打包
+### 3. 利用 pyodps-pack 快捷打包
+
+若需要的额外依赖较多且对python版本依赖度较小，可以使用`pyodps-pack` 工具来快速打包，详细打包方式可以参考[[制作和使用三方包-PyODPS 0.12.4 文档](https://pyodps.readthedocs.io/zh-cn/latest/pyodps-pack.html)](https://pyodps.readthedocs.io/zh-cn/latest/pyodps-pack.html)，此处给出打包pandas的具体使用样例（如果需要打包的额外依赖较多，可以使用requirement.txt）
+
+#### 使用
+
+```
+# 在开发环境执行
+pip install pyodps
+# 此处的版本建议和spark集群的python版本保持一致，pyodps-pack的打包不携带python解释器
+pyodps-pack pandas --python-version=3.11 -o pyodps-pandas.tar.gz
+
+# 在odpscmd执行
+add archive /path/to/pyodps-pandas.tar.gz -f;
+
+# 在spark-defaults.conf中设置
+spark.hadoop.odps.cupid.resources = {your_project}.pyodps-pandas.tar.gz
+spark.executorEnv.PYTHONPATH = ./{your_project}.pyodps-pandas.tar.gz/packages
+spark.yarn.appMasterEnv.PYTHONPATH = ./{your_project}.pyodps-pandas.tar.gz/packages
+# 设置spark集群的python为3.11（可选，需要和pyodps-pack的python版本一致）
+spark.hadoop.odps.spark.alinux3.enabled = true
+spark.hadoop.odps.spark.version = spark-3.4.2-odps0.48.1
+```
+### 4. 利用脚本一键打包
 若需要的额外依赖较多，则采取第2个选项`上传单个wheel包`会导致重复操作量倍增。因此这里提供一个脚本（下载地址[Here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/pyspark/scripts/generate_env_pyspark.sh)）,只需提供一个编辑好的requirements文件（格式见[Here](https://pip.pypa.io/en/stable/user_guide/#requirements-files)）,就能够直接生成完整的python环境用于PySpark使用，具体如下。
 #### 使用
 ```
@@ -97,7 +120,7 @@ spark.yarn.appMasterEnv.PYTHONPATH = ./your_project.py37.tar.gz/bin/python
 spark.executorEnv.PYTHONPATH = ./your_project.py37.tar.gz/bin/python
 ```
 
-### 4. 利用docker容器打包Python环境
+### 5. 利用docker容器打包Python环境
 #### 使用条件
 （1）需要引入的依赖包含so文件等，无法通过上述zip文件的方式使用 和 无法进行pip install安装
 <br/>（2）确实对除2.7、3.5、3.6、3.7以外的python版本有特殊需求
