@@ -48,7 +48,7 @@ spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/p
 
 ### 3. 利用 pyodps-pack 快捷打包
 
-若需要的额外依赖较多且对python版本依赖度较小，可以使用`pyodps-pack` 工具来快速打包，详细打包方式可以参考[制作和使用三方包-PyODPS 0.12.4 文档](https://pyodps.readthedocs.io/zh-cn/latest/pyodps-pack.html)，此处给出打包pandas的具体使用样例（如果需要打包的额外依赖较多，可以使用requirement.txt）
+若需要的额外依赖较多且对python版本依赖度较小，可以使用`pyodps-pack` 工具来快速打包，详细打包方式可以参考[制作和使用三方包-PyODPS 0.12.4 文档](https://pyodps.readthedocs.io/zh-cn/latest/pyodps-pack.html)，使用`pyodps-pack`建议安装docker。此处给出打包pandas的具体使用样例（如果需要打包的额外依赖较多，可以使用requirement.txt），当前使用python3.11版本打包（`pyodps-pack`当前只支持3.8到3.14）
 
 #### 使用
 
