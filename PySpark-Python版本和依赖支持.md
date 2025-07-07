@@ -76,7 +76,7 @@ spark.yarn.appMasterEnv.PYTHONPATH = ./{your_project}.pyodps-pandas.tar.gz/packa
 
 # 设置spark集群的python为3.11（可选，需要和pyodps-pack的python版本一致）
 spark.hadoop.odps.spark.alinux3.enabled = true
-spark.hadoop.odps.spark.version = spark-3.4.2-odps0.48.1
+spark.hadoop.odps.spark.version = spark-3.4.2-odps0.48.0
 ```
 
 ### 4. 利用脚本一键打包
