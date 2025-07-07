@@ -57,7 +57,7 @@ spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/p
 # 在开发环境执行
 pip install pyodps
 
-# 此处的版本建议和spark集群的python版本保持一致，pyodps-pack的打包不携带python解释器
+# 此处使用的python版本建议和spark作业的python版本保持一致
 pyodps-pack pandas --python-version=3.11 -o pyodps-pandas.tar.gz
 ```
 
@@ -67,7 +67,7 @@ pyodps-pack pandas --python-version=3.11 -o pyodps-pandas.tar.gz
 add archive /path/to/pyodps-pandas.tar.gz -f;
 ```
 
-3. 设置集群启动配置
+3. 设置作业启动配置
 ```
 # 在spark-defaults.conf中设置
 spark.hadoop.odps.cupid.resources = {your_project}.pyodps-pandas.tar.gz
@@ -76,7 +76,8 @@ spark.yarn.appMasterEnv.PYTHONPATH = ./{your_project}.pyodps-pandas.tar.gz/packa
 
 # 设置spark版本为3.4
 spark.hadoop.odps.spark.version = spark-3.4.2-odps0.48.0
-# 设置python版本为3.11（可选，需要和pyodps-pack的python版本一致）
+
+# 使用该参数切换到python 3.11版本（可选，需要和pyodps-pack的python版本一致）
 spark.hadoop.odps.spark.alinux3.enabled = true
 ```
 
