@@ -59,6 +59,9 @@ pip install pyodps
 
 # 此处使用的python版本建议和spark作业的python版本保持一致
 pyodps-pack pandas --python-version=3.11 -o pyodps-pandas.tar.gz
+
+# 也可以使用 requirements.txt
+pyodps-pack -r requirements.txt --python-version=3.11 -o pyodps-pandas.tar.gz
 ```
 
 2. 上传打包文件
