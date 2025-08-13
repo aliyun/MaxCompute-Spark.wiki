@@ -77,8 +77,9 @@ spark.hadoop.odps.cupid.resources = {your_project}.pyodps-pandas.tar.gz
 spark.executorEnv.PYTHONPATH = ./{your_project}.pyodps-pandas.tar.gz/packages
 spark.yarn.appMasterEnv.PYTHONPATH = ./{your_project}.pyodps-pandas.tar.gz/packages
 
-# 设置spark版本为3.4
+# 设置spark版本为3.4或3.5
 spark.hadoop.odps.spark.version = spark-3.4.2-odps0.48.0
+或 spark.hadoop.odps.spark.version = spark-3.5.2-odps0.48.0
 
 # 使用该参数切换到python 3.11版本（可选，需要和pyodps-pack打包指定的python版本一致）
 spark.hadoop.odps.spark.alinux3.enabled = true
