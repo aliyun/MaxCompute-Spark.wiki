@@ -142,6 +142,7 @@ spark.executorEnv.PYTHONPATH = ./your_project.py37.tar.gz/bin/python
 <br/>（2）确实对除2.7、3.5、3.6、3.7以外的python版本有特殊需求
 <br/>针对以上特殊情况，我们基于Docker提供以下步骤进行打包（以Python3.8为例）。
 1. Docker镜像制作，在安装了docker环境的宿主机新建一个Dockerfile文件
+
 python3.8 + alinux2 参考如下：
 ```
 FROM alibaba-cloud-linux-2-registry.cn-hangzhou.cr.aliyuncs.com/alinux2/alinux2:latest
