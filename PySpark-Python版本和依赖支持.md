@@ -141,7 +141,8 @@ spark.executorEnv.PYTHONPATH = ./your_project.py37.tar.gz/bin/python
 （1）需要引入的依赖包含so文件等，无法通过上述zip文件的方式使用 和 无法进行pip install安装
 <br/>（2）确实对除2.7、3.5、3.6、3.7以外的python版本有特殊需求
 <br/>针对以上特殊情况，我们基于Docker提供以下步骤进行打包（以Python3.8为例）。
-1. Docker镜像制作，在安装了docker环境的宿主机新建一个Dockerfile文件，python3.8参考如下：
+1. Docker镜像制作，在安装了docker环境的宿主机新建一个Dockerfile文件
+python3.8 + alinux2 参考如下：
 ```
 FROM alibaba-cloud-linux-2-registry.cn-hangzhou.cr.aliyuncs.com/alinux2/alinux2:latest
 RUN curl -o /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-7.repo
@@ -177,6 +178,50 @@ RUN set -ex \
 # 更新pip版本
 RUN pip install --upgrade pip
 ```
+python3.7 + alinux3 参考如下：
+```
+FROM alibaba-cloud-linux-3-registry.cn-hangzhou.cr.aliyuncs.com/alinux3/alinux3:latest
+RUN set -ex \
+    && yum clean all \
+    && yum makecache \
+    && yum install -y \
+        wget \
+        tar \
+        libffi-devel \
+        zlib-devel \
+        bzip2-devel \
+        openssl-devel \
+        ncurses-devel \
+        sqlite-devel \
+        readline-devel \
+        tk-devel \
+        xz-devel \
+        gcc \
+        make \
+        initscripts \
+        zip \
+        which
+RUN set -ex \
+    && wget https://www.python.org/ftp/python/3.7.17/Python-3.7.17.tgz \
+    && tar -zxvf Python-3.7.17.tgz \
+    && rm -f Python-3.7.17.tgz \
+    && cd Python-3.7.17 \
+    && ./configure --prefix=/usr/local/python3 \
+        --enable-optimizations \
+    && make -j$(nproc) \
+    && make install \
+    && make clean \
+    && cd / \
+    && rm -rf Python-3.7.17 \
+    && yum clean all
+
+RUN ln -sf /usr/local/python3/bin/python3.7 /usr/bin/python \
+    && ln -sf /usr/local/python3/bin/pip3 /usr/bin/pip
+
+# 升级pip
+RUN pip install --no-cache-dir --upgrade pip
+```
+
 2. 构建镜像并运行容器：
 ```
 # 在Dockerfile文件的目录下运行如下命令：
