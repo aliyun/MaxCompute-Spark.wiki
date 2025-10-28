@@ -6,7 +6,7 @@ Logview 2.0包含Sensor功能，可以查看master以及每个worker在运行时
 
 ### Cannot allocate memory
 
-1. 在某些Executor中出现Cannot allocate memory，一般是堆外内存不足，此时可以调整spark.yarn.executor.memoryOverhead参数
+1. 在某些Executor中出现Cannot allocate memory，一般是堆外内存不足，此时可以调整spark.executor.memoryOverhead参数
 2. 在Driver中出现Cannot allocate memory，可以调整spark.driver.memoryOverhead参数
 ![image1](resources/OOM1.png)
 
