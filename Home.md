@@ -25,6 +25,7 @@ MaxCompute Spark是MaxCompute提供的兼容开源的Spark计算服务。它在�
 * 引用MaxCompute中的文件资源
 * 访问阿里云VPC环境下的服务
 * 访问阿里云OSS非结构化存储
+* DataWorks Notebook
 
 不支持以下场景：
 
