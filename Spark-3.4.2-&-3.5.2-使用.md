@@ -51,7 +51,7 @@ spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
   + **配置说明**  `使用local模式时需要设置为tunnel`
 * `spark.hadoop.odps.spark.alinux3.enabled`
   + **默认值** `false`
-  + **配置说明**  `集群模式下使用alinux3 base镜像`
+  + **配置说明**  `集群模式下使用alinux3 base镜像，使用Python 3.11版本`
 * `spark.hadoop.odps.native.engine.enable`
   + **默认值** `false`
-  + **配置说明**  `集群模式下使用Native引擎加速计算`
+  + **配置说明**  `集群模式下使用Native引擎加速计算，Native Engine默认使用alinux3 base镜像`
