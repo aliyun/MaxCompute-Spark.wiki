@@ -54,4 +54,4 @@ spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
   + **配置说明**  `集群模式下使用alinux3 base镜像，使用Python 3.11版本`
 * `spark.hadoop.odps.native.engine.enable`
   + **默认值** `false`
-  + **配置说明**  `集群模式下使用Native引擎加速计算，Native Engine默认使用alinux3 base镜像`
+  + **配置说明**  `集群模式下使用Native Engine加速计算，Native Engine默认使用alinux3 base镜像`
