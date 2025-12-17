@@ -11,7 +11,7 @@
   + [PySpark](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark%E7%A4%BA%E4%BE%8B)
 * 配置详解
   + [通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE)
-  + [Spark 3.4.2 & 3.5.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.4.2-%E4%BD%BF%E7%94%A8)
+  + [Spark 3.4.2 & 3.5.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.4.2-&-3.5.2-%E4%BD%BF%E7%94%A8)
   + [Spark 3.1.1](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.1.1-%E4%BD%BF%E7%94%A8)
   + [Spark 2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.4.5-%E4%BD%BF%E7%94%A8)
   + [Spark 2.3.0](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.3.0-%E4%BD%BF%E7%94%A8)
