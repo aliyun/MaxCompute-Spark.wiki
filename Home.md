@@ -30,4 +30,4 @@ MaxCompute Spark是MaxCompute提供的兼容开源的Spark计算服务。它在�
 不支持以下场景：
 
 * 交互式类需求Spark-Shell、Spark-SQL-Shell、PySpark-Shell等
-* 访问MaxCompute外部表，函数和UDF
+* 访问MaxCompute函数和UDF
