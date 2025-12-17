@@ -1,18 +1,27 @@
-## Spark 3.4.2 使用
+## Spark 3.4.2/3.5.2 使用
 
 ### 使用集群模式
 * 使用Dataworks提交任务，添加以下参数指定版本
 ```
+## for spark 3.4.2
 spark.hadoop.odps.spark.version=spark-3.4.2-odps0.48.0
+
+## for spark 3.5.2
+spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
 ```
 
 * 使用Spark客户端提交任务，添加以下参数指定版本
 ```
 spark.hadoop.odps.spark.libs.public.enable=true
+
+## for spark 3.4.2
 spark.hadoop.odps.spark.version=spark-3.4.2-odps0.48.0
+
+## for spark 3.5.2
+spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
 ```
 
-## Spark 3.4.2 参数配置
+## 参数配置
 
 * `spark.sql.defaultCatalog`
   + **配置值** `odps`
@@ -40,3 +49,9 @@ spark.hadoop.odps.spark.version=spark-3.4.2-odps0.48.0
 * `spark.sql.catalog.odps.tableWriteProvider`
   + **默认值** `v1`
   + **配置说明**  `使用local模式时需要设置为tunnel`
+* `spark.hadoop.odps.spark.alinux3.enabled`
+  + **默认值** `false`
+  + **配置说明**  `集群模式下使用alinux3 base镜像`
+* `spark.hadoop.odps.native.engine.enable`
+  + **默认值** `false`
+  + **配置说明**  `集群模式下使用Native引擎加速计算`
