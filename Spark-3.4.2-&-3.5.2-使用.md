@@ -1,7 +1,7 @@
 ## Spark 3.4.2 & 3.5.2 使用
 
 ### 使用集群模式
-* 使用Dataworks提交任务，添加以下参数指定版本
+* 使用Dataworks节点提交任务，添加以下参数指定版本
 ```
 ## for spark 3.4.2
 spark.hadoop.odps.spark.version=spark-3.4.2-odps0.48.0
