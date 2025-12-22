@@ -17,7 +17,7 @@ SparkLauncher launcher = new SparkLauncher()
         .setMainClass("com.aliyun.odps.spark.examples.SparkPi");           
 launcher.launch().waitFor();                                               
 ```
-1. 下载[Maxcompute-Spark客户端](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)并在环境变量或代码中设置 SPARK_HOME
+1. 下载 [Maxcompute-Spark客户端](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.5.2/spark-3.5.2-odps0.49.0.tar.gz) 并在环境变量或代码中设置 SPARK_HOME（更多 Maxcompute-Spark 版本请参考 [客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
 > 注：此时下载的客户端为真实执行的客户端版本，而在pom中引入的 spark_launcher 版本只是用于启动
 2. 在代码中设置自己的主文件 mainJar，即 `setAppResource(path/to/mainJar)`
 3. 在代码中设置自己的配置文件 propertiesFile，下载的 Maxcompute-Spark 客户端中 `conf/spark-defaults.conf` 有参考示例，更多设置请参考[Spark Configuration](https://spark.apache.org/docs/3.5.6/configuration.html#spark-configuration)。建议设置 `spark.launcher.childProcLoggerName` 以显示日志。即`setPropertiesFile`或`setConf`
