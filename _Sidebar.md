@@ -4,7 +4,7 @@
     + [客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
     + [本地模式调试](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%BC%8F%E8%B0%83%E8%AF%95)
     + [集群模式运行](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%BD%BF%E7%94%A8Spark%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8F%90%E4%BA%A4%E9%9B%86%E7%BE%A4%E4%BB%BB%E5%8A%A1)
-    + [Spark Launcher代码运行](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%BD%BF%E7%94%A8-Spark-Launcher-Example-%E6%8F%90%E4%BA%A4-Maxcompute%E2%80%90Spark-%E4%BD%9C%E4%B8%9A)
+    + [Spark Launcher代码运行](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%BD%BF%E7%94%A8-Spark-Launcher-%E6%8F%90%E4%BA%A4-Maxcompute%E2%80%90Spark-%E4%BD%9C%E4%B8%9A%E7%A4%BA%E4%BE%8B%E8%AF%B4%E6%98%8E)
   + 使用DataWorks Spark
     + [节点配置](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks)
 * 开发示例
