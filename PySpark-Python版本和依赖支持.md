@@ -265,9 +265,31 @@ spark.yarn.appMasterEnv.LD_LIBRARY_PATH=$LD_LIBRARY_PATH:./[project名].python3.
 
 ## 引用用户自定义的python包
 很多情况下用户需要使用自定义的python文件，可以打包提交，这样避免了上传多个py文件，步骤如下：
-* 将用户代码打一个zip包，需要在目录下自定义个一个空白的__init__.py
-* 将用户代码zip包通过Maxcompute资源上传，并重命名，该资源在工作目录中将会被解压。详见[配置spark.hadoop.odps.cupid.resources](https://github.com/aliyun/MaxCompute-Spark/wiki/07.-Spark%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)
-* 配置参数:
-  spark.executorEnv.PYTHONPATH=.    
-  spark.yarn.appMasterEnv.PYTHONPATH=.
-* 最后，主python文件就可以import该目录下的python文件了
+1. 打压缩包：在目录下创建一个空白的__init__.py，生成一个zip压缩包
+```
+cd /path/to/parent_dir
+touch __init__.py
+zip -r target_dir.zip target_dir/
+注意：使用相对路径进行压缩，不要将父目录打入zip包，target_dir.zip解压后不包含 parent_dir路径
+```
+2. 上传zip压缩包
+```
+* 方式一：使用dataworks上传为archive类型资源
+* 方式二：使用odpscmd上传为archive类型资源
+```
+3. 任务引用zip包
+```
+* 方式一：在dataworks任务节点archive资源中引入zip压缩包
+* 方式二：通过spark.hadoop.odps.cupid.resources参数引用zip包，并进行重命名，多个资源用逗号隔开
+         参数示例：spark.hadoop.odps.cupid.resources=[替换project].target_dir.zip:target_dr 
+```
+4. 任务配置参数:
+```
+spark.executorEnv.PYTHONPATH=.    
+spark.yarn.appMasterEnv.PYTHONPATH=.
+``` 
+
+5. 代码引入Python包
+```
+from target_dr import xxx
+``` 
