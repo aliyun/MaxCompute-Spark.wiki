@@ -11,7 +11,21 @@ spark.hadoop.fs.oss.accessKeySecret
 spark.hadoop.fs.oss.impl
 spark.hadoop.fs.AbstractFileSystem.oss.impl
 ```
-样例代码如下：
+spark3.5样例代码如下：
+```scala
+val conf = new SparkConf()
+  .setAppName("jindo-sdk-demo")
+  .set("spark.hadoop.fs.AbstractFileSystem.oss.impl", "com.aliyun.jindodata.oss.JindoOSS")
+  .set("spark.hadoop.fs.oss.impl", "com.aliyun.jindodata.oss.JindoOssFileSystem")
+
+  // 配置endpoint
+  .set("spark.hadoop.fs.oss.endpoint", "oss-xxxxxx-internal.aliyuncs.com")
+
+  // 配置access-key鉴权参数
+  .set("spark.hadoop.fs.oss.accessKeyId", "xxx")
+  .set("spark.hadoop.fs.oss.accessKeySecret", "xxx")
+```
+老版本spark样例代码如下：
 ```scala
 val conf = new SparkConf()
   .setAppName("jindo-sdk-demo")
@@ -29,7 +43,7 @@ val conf = new SparkConf()
 ## 引用jindo-sdk
 本地模式：本地模式需[下载JindoSDK](https://github.com/aliyun/alibabacloud-jindodata/blob/master/docs/user/3.x/jindosdk_download.md) ，并添加到类路径中。
 
-集群模式：修改spark-defaults.conf增加配置项，用户可直接使用以下公共资源，配置如下
+集群模式：(如果是spark3.5，服务端自带jindo-sdk，无需添加）修改spark-defaults.conf增加配置项，用户可直接使用以下公共资源，配置如下
 ```text
 spark.hadoop.odps.cupid.resources = public.jindofs-sdk-3.7.2.jar
 
