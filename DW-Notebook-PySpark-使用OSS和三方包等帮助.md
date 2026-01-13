@@ -1,4 +1,18 @@
-## 一、使用 OSS 存储
+## 一、使用自定义配置
+1. 需要设置到 SparkConf 的参数请设置完之后重新启动（只有少部分参数可以动态生效，无需重启），先执行
+`%maxcompute_spark delete`
+2. 设置 SparkConf，例如开启三层模型，其余参数同理
+```
+%%spark config
+{
+    "conf": {
+        "spark.sql.catalog.odps.enableNamespaceSchema": "true"
+    }
+}
+```
+3. 然后重启 spark，执行`%maxcompute_spark`
+
+## 二、使用 OSS 存储
 1. 停止已存在的 Livy 会话 `%maxcompute spark delete`
 2. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：odps-spark-notebook-livy-test.oss-cn-shanghai-internal.aliyuncs.com)
 ```
@@ -14,7 +28,7 @@
 ```
 3. 启动新的 Livy 会话`%maxcompute_spark`
 
-## 二、使用第三方 Python 包
+## 三、使用第三方 Python 包
 1. 打包依赖（推荐使用 pyodps-pack），强烈建议指定 Python 版本为 3.11，因为 Livy Spark Session 默认使用 Python 3.11，保持一致可避免兼容性问题。参考文档：[PySpark Python 版本和依赖支持](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#3-%E5%88%A9%E7%94%A8-pyodps-pack-%E5%BF%AB%E6%8D%B7%E6%89%93%E5%8C%85)
 ```
 # 安装 pyodps
@@ -40,7 +54,7 @@ add archive /path/to/<package-name> -f;
     }
 }
 ```
-## 三、使用 JAR 或其他资源包
+## 四、使用 JAR 或其他资源包
 1. 上传资源（以 tar.gz 为例）`add archive /path/to/<package-name> -f;`
 2. 配置 Spark 加载资源，多个资源用英文逗号 "," 分隔。
 ```
@@ -52,7 +66,7 @@ add archive /path/to/<package-name> -f;
 }
 ```
 ✅ 可与 Python 包配置合并使用，都填写在 conf 参数中
-## 四、高级配置
+## 五、高级配置
 1. 指定 Spark 版本，支持的版本包括：
 ```
 spark-3.1.1-odps0.47.0
