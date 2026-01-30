@@ -79,5 +79,5 @@ Python:
 3. archive资源：对应于spark-submit命令的--archives，archives会默认被解压，解压后的文件名等同于资源名去掉后缀。例如上传的资源名是mnist.zip，则解压名为mnist
 ```
 
-* DataWorks中上传资源限制最大为50MB，如果需要使用更大的资源，用户需要将该资源通过[OdpsCmd](https://help.aliyun.com/document_detail/27971.html?spm=a2c4g.11174283.6.990.3158590eUSc7JU)上传为MaxCompute资源，然后将该资源添加到数据开发中，详见[文档](https://help.aliyun.com/document_detail/137575.html?spm=a2c4g.11186623.6.813.665b1861iN9oa8)
+* DataWorks中上传资源限制最大为50MB，如果需要使用更大的资源，用户需要将该资源通过 [odpscmd](https://help.aliyun.com/document_detail/27971.html?spm=a2c4g.11174283.6.990.3158590eUSc7JU) 上传为MaxCompute资源，然后将该资源添加到数据开发中，详见[文档](https://help.aliyun.com/document_detail/137575.html?spm=a2c4g.11186623.6.813.665b1861iN9oa8)
 
