@@ -8,6 +8,7 @@ spark.hadoop.odps.spark.version=spark-2.4.5-odps0.47.0
 ```
 spark.hadoop.odps.kube.mode=true
 spark.hadoop.odps.cupid.data.proxy.enable=true
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
 spark.hadoop.odps.spark.version=spark-2.4.5-odps0.47.0
 spark.hadoop.odps.spark.libs.public.enable=true
 spark.eventLog.enabled=true
