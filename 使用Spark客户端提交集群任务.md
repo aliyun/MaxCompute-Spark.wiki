@@ -71,15 +71,7 @@ spark.sql.extensions=org.apache.spark.sql.execution.datasources.v2.odps.extensio
 
 + MaxCompute Spark提供了项目工程模版，建议开发者下载模版复制后直接在模版里开发
 
-+ 模版工程中关于spark的依赖的scope都是provided的，请务必不要更改，否则提交的作业无法正常运行
-
-spark-1.x 模板及编译
-
-```
-git clone https://github.com/aliyun/MaxCompute-Spark.git
-cd spark-1.x
-mvn clean package
-```
++ 模版工程中关于spark的依赖的scope都是provided的，**请务必不要更改**，否则提交的作业无法正常运行
 
 spark-2.x 模板及编译
 
@@ -99,7 +91,7 @@ mvn clean package
 
 <h1 id="5">SparkPi 冒烟测试</h1>
 
-在完成了以上的工作后，可以来进行冒烟测试，验证MaxCompute Spark是否E2E走通。以 spark-2.x 为例，我们可以提交一个SparkPi来验证功能是否正常，提交命令如下:
+在完成了以上的工作后，可以来进行冒烟测试，验证MaxCompute Spark是否E2E走通。以 spark-3.x 为例，我们可以提交一个SparkPi来验证功能是否正常，提交命令如下:
 
 ```
 # /path/to/MaxCompute-Spark 请指向正确的编译出来后的application jar包
@@ -107,12 +99,12 @@ mvn clean package
 # bash环境
 cd $SPARK_HOME
 bin/spark-submit --master yarn-cluster --class com.aliyun.odps.spark.examples.SparkPi \
-/path/to/MaxCompute-Spark/spark-2.x/target/spark-examples_2.11-1.0.0-SNAPSHOT-shaded.jar
+/path/to/MaxCompute-Spark/spark-3.x/target/spark-examples_2.12-1.0.0-SNAPSHOT-shaded.jar
 
 # 在windows环境提交
 cd $SPARK_HOME/bin
 spark-submit.cmd --master yarn-cluster --class com.aliyun.odps.spark.examples.SparkPi
-\path\to\MaxCompute-Spark\spark-2.x\target\spark-examples_2.11-1.0.0-SNAPSHOT-shaded.jar
+\path\to\MaxCompute-Spark\spark-3.x\target\spark-examples_2.12-1.0.0-SNAPSHOT-shaded.jar
 
 # 当看到以下日志则表明冒烟作业成功
 19/06/11 11:57:30 INFO Client: 
