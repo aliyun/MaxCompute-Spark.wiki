@@ -25,7 +25,7 @@ val conf = new SparkConf()
   .set("spark.hadoop.fs.oss.accessKeyId", "xxx")
   .set("spark.hadoop.fs.oss.accessKeySecret", "xxx")
 ```
-老版本spark样例代码如下：
+其他版本spark样例代码如下：
 ```scala
 val conf = new SparkConf()
   .setAppName("jindo-sdk-demo")
