@@ -43,8 +43,9 @@ export HADOOP_CONF_DIR=$SPARK_HOME/conf
 + EndPoint需要按照Project所在Region进行设置，请参考[MaxCompute EndPoint](https://help.aliyun.com/zh/maxcompute/user-guide/endpoints)
   + spark.hadoop.odps.end.point 为提交任务所需的MaxCompute EndPoint，若任务Spark Client处于VPC环境，则需要设置为VPC Endpoint，否则需要设置为公网Endpoint。
   + spark.hadoop.odps.runtime.end.point 为任务运行所需的MaxCompute EndPoint，需要设置为云产品互联Endpoint。
++ 详细配置说明请查看[通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE)
 ```
-# spark-defaults.conf，详细配置说明请查看[通用配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE)
+# spark-defaults.conf
 # 一般来说默认的template只需要再填上MaxCompute相关的账号信息即可
 spark.hadoop.odps.project.name = [设置为运行任务的MaxCompute项目名]
 spark.hadoop.odps.access.id = [设置账号AccessId]
