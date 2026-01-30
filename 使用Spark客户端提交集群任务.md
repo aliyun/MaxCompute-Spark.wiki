@@ -8,7 +8,7 @@
 
 <h1 id="1">下载MaxCompute Spark客户端</h1>
 
-详见[Spark客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%B8%8B%E8%BD%BD%E5%AE%A2%E6%88%B7%E7%AB%AF)
+详见[Spark客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
 <h1 id="2">设置环境变量</h1>
 
