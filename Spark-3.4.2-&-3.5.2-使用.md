@@ -12,13 +12,16 @@ spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
 
 * 使用Spark客户端提交任务，添加以下参数指定版本，客户端[下载](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.4.2/spark-3.4.2-odps0.48.0.tar.gz)
 ```
-spark.hadoop.odps.spark.libs.public.enable=true
-
+spark.hadoop.odps.kube.mode=true
+spark.hadoop.odps.cupid.data.proxy.enable=true
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
 ## for spark 3.4.2
 spark.hadoop.odps.spark.version=spark-3.4.2-odps0.48.0
-
 ## for spark 3.5.2
 spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
+spark.hadoop.odps.spark.libs.public.enable=true
+spark.eventLog.enabled=true
+spark.eventLog.dir=/workdir/eventlog/
 ```
 
 ## 参数配置
