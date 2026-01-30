@@ -6,8 +6,8 @@
 * [spark-3.5.2](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.5.2/spark-3.5.2-odps0.49.0.tar.gz)
 * [spark-3.4.2](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.4.2/spark-3.4.2-odps0.48.0.tar.gz)
 * [spark-3.1.1](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.34.1/spark-3.1.1-odps0.34.1.tar.gz)
-* [spark-2.4.5](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/2.4.5-odps0.34.0/spark-2.4.5-odps0.34.0.tar.gz)
-* [spark-2.3.0](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/2.3.0-odps0.34.0/spark-2.3.0-odps0.34.0.tar.gz)
+* [spark-2.4.5](http://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/2.4.5-odps0.47.0/spark-2.4.5-odps0.47.0-client.tar.gz)
+* [spark-2.3.0](http://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/2.3.0-odps0.35.0/spark-2.3.0-odps0.35.0-client.tar.gz)
 
 # 专有云
 
