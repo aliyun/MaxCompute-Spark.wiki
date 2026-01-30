@@ -4,7 +4,7 @@
 spark.hadoop.odps.spark.version=spark-2.3.0-odps0.47.0
 ```
 
-* 使用Spark客户端提交任务，添加以下参数指定版本
+* 使用Spark客户端提交任务，添加以下参数指定版本，客户端[下载](http://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/2.3.0-odps0.35.0/spark-2.3.0-odps0.35.0-client.tar.gz)
 ```
 spark.hadoop.odps.kube.mode=true
 spark.hadoop.odps.cupid.data.proxy.enable=true
