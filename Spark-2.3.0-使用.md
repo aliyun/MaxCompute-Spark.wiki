@@ -1,10 +1,18 @@
 ## Spark 2.3.0 使用
-* 使用Dataworks提交任务，使用Dataworks提交任务，直接选择Spark 2.x即可
+* 使用Dataworks提交任务，使用Dataworks提交任务，直接选择Spark 2.x然后添加以下参数指定版本
+```
+spark.hadoop.odps.spark.version=spark-2.3.0-odps0.47.0
+```
 
 * 使用Spark客户端提交任务，添加以下参数指定版本
 ```
+spark.hadoop.odps.kube.mode=true
+spark.hadoop.odps.cupid.data.proxy.enable=true
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
+spark.hadoop.odps.spark.version=spark-2.3.0-odps0.47.0
 spark.hadoop.odps.spark.libs.public.enable=true
-spark.hadoop.odps.spark.version=spark-2.3.0-odps0.34.0
+spark.eventLog.enabled=true
+spark.eventLog.dir=/workdir/eventlog/
 ```
 
 * 注意：请优先使用Spark 3 以上版本！
