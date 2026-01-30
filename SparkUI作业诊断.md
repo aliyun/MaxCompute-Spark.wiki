@@ -7,7 +7,8 @@
 
 * Spark Web UI：仅在作业运行时才能打开，包含当前作业进度及线程栈等信息
 * Spark History Server：作业结束后可以打开，有一定延迟
-  + **注意** 在 kube 模式下想查看 history 需要设置 eventlog 的相关参数，如下：
+  + **注意：在 kube 模式下想查看 history 需要设置 eventlog 的相关参数，如下**：
+
     ```
     （必须）spark.eventLog.enabled = true 
     （必须）spark.eventLog.dir = /workdir/eventlog/
