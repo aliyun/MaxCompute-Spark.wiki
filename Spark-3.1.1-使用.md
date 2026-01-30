@@ -4,8 +4,13 @@
 
 * 使用Spark客户端提交任务，添加以下参数指定版本
 ```
+spark.hadoop.odps.kube.mode=true
+spark.hadoop.odps.cupid.data.proxy.enable=true
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
+spark.hadoop.odps.spark.version=spark-3.1.1-odps0.47.0
 spark.hadoop.odps.spark.libs.public.enable=true
-spark.hadoop.odps.spark.version=spark-3.1.1-odps0.35.0
+spark.eventLog.enabled=true
+spark.eventLog.dir=/workdir/eventlog/
 ```
 
 * 若使用集群模式运行PySpark作业，需添加以下参数使用Python3
