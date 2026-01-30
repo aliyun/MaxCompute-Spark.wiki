@@ -14,6 +14,7 @@ spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
 ```
 spark.hadoop.odps.kube.mode=true
 spark.hadoop.odps.cupid.data.proxy.enable=true
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
 ## for spark 3.4.2
 spark.hadoop.odps.spark.version=spark-3.4.2-odps0.48.0
 ## for spark 3.5.2
