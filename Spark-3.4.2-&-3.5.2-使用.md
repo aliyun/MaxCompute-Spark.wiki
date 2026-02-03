@@ -22,6 +22,12 @@ spark.hadoop.odps.spark.version=spark-3.5.2-odps0.48.0
 spark.hadoop.odps.spark.libs.public.enable=true
 spark.eventLog.enabled=true
 spark.eventLog.dir=/workdir/eventlog/
+
+# 用于读写Maxcompute
+spark.sql.defaultCatalog=odps
+spark.sql.catalog.odps=org.apache.spark.sql.execution.datasources.v2.odps.OdpsTableCatalog
+spark.sql.sources.partitionOverwriteMode=dynamic
+spark.sql.extensions=org.apache.spark.sql.execution.datasources.v2.odps.extension.OdpsExtensions
 ```
 
 ## 参数配置
