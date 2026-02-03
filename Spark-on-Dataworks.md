@@ -2,7 +2,7 @@
 
 * 创建资源
 
-![image1](docs/docs/resources/dataworks-1.png)
+![image1](resources/dataworks-1.jpg)
 
 * 上传模板项目工程编译出来的jar包
 
