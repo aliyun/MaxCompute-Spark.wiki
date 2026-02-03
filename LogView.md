@@ -3,22 +3,26 @@
 <h1 id="1">使用LogView工具诊断作业</h1>
 
 以`logview.odps.aliyun.com`开头的Url，称为LogView，主要包含以下功能:
-* 获取该作业状态
-* 获取该作业各节点起停调度信息
-* 查看Driver以及每个Executor在运行时的内存和cpu使用情况
-* 获取该作业各节点的标准输入输出日志 (一般Spark结果输出建议打印到StdOut，Spark的log4j日志则默认输出到StdErr)
+* 获取该作业类型和状态、各节点起停调度信息，如图所示：
+
+![image1](resources/logview-1.png)
+
+* 查看Driver以及每个Executor在运行时的内存和cpu使用情况（查看图中的 sensor）
+* 获取该作业各节点的标准输入输出日志 (一般Spark结果输出建议打印到StdOut，Spark的log4j日志则默认输出到StdErr)，如下图所示
   + Spark Driver节点日志对应于LogView Driver StdOut/Stderr
   + Spark Executor节点日志对应于LogView Executor StdOut/Stderr
   + 通过log插件打印的日志会显示在StdErr中
   + 通过System.out.println()输出到控制台的日志会显示在StdOut中
+
+![image2](resources/logview-4.png)
   
 ### 利用LogView排查问题
-* 打开LogView，一般首先看Master Stderr/Stdout 报错，Master一般会包含关键性的错误
+* 打开LogView，一般首先看Driver Stderr/Stdout 报错，Driver一般会包含关键性的错误
   + 出现连接外部服务出现Time out，需要参考[文档](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91VPC)检查任务配置。
   + 出现类或者方法找不到的问题，需要参考[文档](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)检查作业打包。
   + 出现Executor连接失败，或找不到Chunk等错误，需要进一步查看Executor的报错，是否有OOM问题，参考[文档](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98)
   + 出现System internal error相关的报错日志，可能是配置导致问题，也有可能是平台问题导致，可能需要转给开发进一步排查
-* 若Worker异常退出，在LogView中的状态为Failed，可以优先查看这些Worker的日志
+* 若Executor异常退出，在LogView中的状态为Failed，可以优先查看这些Worker的日志
 * 使用Sensor 查看资源使用情况：
   + Sensor提供了一种可视化的方式监控运行中的Spark进程，每个worker（Executor）及master（Driver）都具有各自的状态监控图，可以通过LogView中找到入口，如下图所示：
     ![image1](resources/logview1.jpg)
