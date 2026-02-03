@@ -6,6 +6,7 @@ spark.hadoop.odps.spark.version=spark-2.3.0-odps0.47.0
 
 * 使用Spark客户端提交任务，添加以下参数指定版本，客户端[下载](http://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/2.3.0-odps0.35.0/spark-2.3.0-odps0.35.0-client.tar.gz)
 ```
+# 用于开启kube模式和eventlog
 spark.hadoop.odps.kube.mode=true
 spark.hadoop.odps.cupid.data.proxy.enable=true
 spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
@@ -13,6 +14,9 @@ spark.hadoop.odps.spark.version=spark-2.3.0-odps0.47.0
 spark.hadoop.odps.spark.libs.public.enable=true
 spark.eventLog.enabled=true
 spark.eventLog.dir=/workdir/eventlog/
+
+# 用于读写Maxcompute
+spark.sql.catalogImplementation=odps
 ```
 
 * 注意：请优先使用Spark 3 以上版本！
