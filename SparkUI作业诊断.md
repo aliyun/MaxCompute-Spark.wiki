@@ -16,7 +16,7 @@
     （可选）spark.eventLog.overwrite = true
     ```
 
-![image6](resources/sparkui.png)
+![image6](resources/logview-3.png)
 
 * 打开该链接，可以在浏览器看到 Spark-Web-UI
   ![image7](resources/jobview-1.jpg)
