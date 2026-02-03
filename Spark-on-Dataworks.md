@@ -2,31 +2,31 @@
 
 * 创建资源
 
-![image1](resources/dataworks-1.jpg)
+![image1](resources/dataworks-1.png)
 
 * 上传模板项目工程编译出来的jar包
 
-![image2](resources/dataworks-2.jpg)
+![image2](resources/dataworks-2.png)
 
-* 上传之后一定要commit，也就是红色方框的按钮
+* 上传之后一定要发布，也就是红色方框的按钮，否则无法识别到
 
-![image3](resources/dataworks-3.jpg)
+![image3](resources/dataworks-3.png)
 
-* 创建ODPS Spark节点
+* 创建Maxcompute Spark节点
 
-![image4](resources/dataworks-4.jpg)
+![image4](resources/dataworks-4.png)
 
-* 选择刚才上传的资源并且按照spark-defaults.conf里面的配置填页面上的配置项，并提交
+* 选择刚才上传的资源并且按照spark-defaults.conf里面的配置填页面上的配置项，Main Class和参数是用户主类和对应的参数，然后提交
 
-![image5](resources/dataworks-5.jpg)
+![image5](resources/dataworks-5.png)
 
-* 点击红色方框冒烟测试，冒烟测试按钮旁边的按钮可以查看运行日志
+* 点击红色方框进行测试（当前在开发环境的运维中心），测试后点进测试实例可以查看详情
 
-![image6](resources/dataworks-6.jpg)
+![image6](resources/dataworks-6.png)
 
-* 运行日志
+* 运行日志，红框内是logview链接，可以查看作业详细信息和日志，用于排查问题等用途
 
-![image7](resources/dataworks-7.jpg)
+![image7](resources/dataworks-7.png)
 
 
 <h1 id="1">Dataworks Spark节点配置</h1>
