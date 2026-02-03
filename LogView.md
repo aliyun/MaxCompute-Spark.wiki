@@ -7,8 +7,8 @@
 * 获取该作业各节点起停调度信息
 * 查看Driver以及每个Executor在运行时的内存和cpu使用情况
 * 获取该作业各节点的标准输入输出日志 (一般Spark结果输出建议打印到StdOut，Spark的log4j日志则默认输出到StdErr)
-  + Spark Driver节点日志对应于LogView Master StdOut/Stderr
-  + Spark Executor节点日志对应于LogView Worker StdOut/Stderr
+  + Spark Driver节点日志对应于LogView Driver StdOut/Stderr
+  + Spark Executor节点日志对应于LogView Executor StdOut/Stderr
   + 通过log插件打印的日志会显示在StdErr中
   + 通过System.out.println()输出到控制台的日志会显示在StdOut中
   
