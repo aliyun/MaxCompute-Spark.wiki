@@ -53,6 +53,15 @@ spark.hadoop.odps.access.key = [设置账号AccessKey]
 spark.hadoop.odps.end.point = [设置为提交任务所需的MaxCompute EndPoint]
 spark.hadoop.odps.runtime.end.point = [设置为运行任务所需的MaxCompute EndPoint]
 
+#########-------确保使用Kube模式-------##########
+spark.hadoop.odps.kube.mode=true
+spark.hadoop.odps.cupid.data.proxy.enable=true
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
+spark.hadoop.odps.spark.version=<根据具体的spark-version决定，不填写默认跟随client版本>
+spark.hadoop.odps.spark.libs.public.enable=true
+spark.eventLog.enabled=true
+spark.eventLog.dir=/workdir/eventlog/
+
 #########-------注意catalog设置-------##########
 ## spark 2.3.0请将该参数设置为odps
 spark.sql.catalogImplementation=odps
