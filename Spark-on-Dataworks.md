@@ -2,7 +2,7 @@
 
 * 创建资源
 
-![image1](resources/dataworks-1.jpg)
+<img width="705" height="392" alt="dataworks-1" src="https://github.com/user-attachments/assets/70baea09-aa77-4d3a-bd61-a4774d15bcbe" />
 
 * 上传模板项目工程编译出来的jar包
 
