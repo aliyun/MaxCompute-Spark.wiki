@@ -11,33 +11,23 @@ spark.hadoop.fs.oss.accessKeySecret
 spark.hadoop.fs.oss.impl
 spark.hadoop.fs.AbstractFileSystem.oss.impl
 ```
-spark3.5样例代码如下：
-```scala
-val conf = new SparkConf()
-  .setAppName("jindo-sdk-demo")
-  .set("spark.hadoop.fs.AbstractFileSystem.oss.impl", "com.aliyun.jindodata.oss.JindoOSS")
-  .set("spark.hadoop.fs.oss.impl", "com.aliyun.jindodata.oss.JindoOssFileSystem")
-
-  // 配置endpoint
-  .set("spark.hadoop.fs.oss.endpoint", "oss-xxxxxx-internal.aliyuncs.com")
-
-  // 配置access-key鉴权参数
-  .set("spark.hadoop.fs.oss.accessKeyId", "xxx")
-  .set("spark.hadoop.fs.oss.accessKeySecret", "xxx")
+spark3.5配置如下：
+```
+spark.hadoop.fs.AbstractFileSystem.oss.impl=com.aliyun.jindodata.oss.JindoOSS
+spark.hadoop.fs.oss.impl=com.aliyun.jindodata.oss.JindoOssFileSystem
+spark.hadoop.fs.oss.endpoint=oss-xxxxxx-internal.aliyuncs.com
+// 配置access-key鉴权参数
+spark.hadoop.fs.oss.accessKeyId=xxx
+spark.hadoop.fs.oss.accessKeySecret=xxx
 ```
 其他版本spark样例代码如下：
-```scala
-val conf = new SparkConf()
-  .setAppName("jindo-sdk-demo")
-  .set("spark.hadoop.fs.AbstractFileSystem.oss.impl", "com.aliyun.emr.fs.oss.OSS")
-  .set("spark.hadoop.fs.oss.impl", "com.aliyun.emr.fs.oss.JindoOssFileSystem")
-
-  // 配置endpoint
-  .set("spark.hadoop.fs.oss.endpoint", "oss-xxxxxx-internal.aliyuncs.com")
-
-  // 配置access-key鉴权参数
-  .set("spark.hadoop.fs.oss.accessKeyId", "xxx")
-  .set("spark.hadoop.fs.oss.accessKeySecret", "xxx")
+```
+spark.hadoop.fs.AbstractFileSystem.oss.impl=com.aliyun.emr.fs.oss.OSS
+spark.hadoop.fs.oss.impl=com.aliyun.emr.fs.oss.JindoOssFileSystem
+spark.hadoop.fs.oss.endpoint=oss-xxxxxx-internal.aliyuncs.com
+// 配置access-key鉴权参数
+spark.hadoop.fs.oss.accessKeyId=xxx
+spark.hadoop.fs.oss.accessKeySecret=xxx
 ```
 
 ## 引用jindo-sdk
