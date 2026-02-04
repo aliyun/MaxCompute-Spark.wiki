@@ -117,7 +117,7 @@ plt.ylabel("Temperature")
 ```
 
 ### 六、Livy相关配置
-可以参考[apache-livy conf](https://github.com/apache/incubator-livy/tree/master/conf)查看，但是大部分参数都不推荐改动，以下列出可以控制的参数：
+可以参考 [apache-livy conf](https://github.com/apache/incubator-livy/tree/master/conf) 查看，但是大部分参数都不推荐改动，以下列出可以控制的参数：
 + `livy.server.access-control.enabled`
   + **默认** true
   + **配置说明** 是否开启权限控制，默认开启，不推荐关闭
