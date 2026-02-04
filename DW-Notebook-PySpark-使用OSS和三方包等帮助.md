@@ -91,7 +91,7 @@ spark-3.5.2-odps0.49.0
     }
 }
 ```
-3. 使用 Matplotlib 绘图：先将 matplotlib 打包并上传（参考[第三部分](#3)），然后在 Notebook 中绘图
+3. 使用 Matplotlib 绘图：先将 matplotlib 打包并上传（参考[第三部分](https://github.com/aliyun/MaxCompute-Spark/wiki/DW-Notebook-PySpark-%E4%BD%BF%E7%94%A8OSS%E5%92%8C%E4%B8%89%E6%96%B9%E5%8C%85%E7%AD%89%E5%B8%AE%E5%8A%A9#%E4%B8%89%E4%BD%BF%E7%94%A8%E7%AC%AC%E4%B8%89%E6%96%B9-python-%E5%8C%85)），然后在 Notebook 中绘图
 ```
 %%spark
 
