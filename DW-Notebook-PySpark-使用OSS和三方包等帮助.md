@@ -11,15 +11,14 @@
     }
 }
 ```
-3. 然后重启 spark，执行`%maxcompute_spark`
+2. 如果需要修改conf，只需要重新执行上述代码即可（需要注意的是重启 spark session 会丢失之前的会话状态）
 
 ## 二、使用 OSS 存储
-1. 停止已存在的 Livy 会话 `%maxcompute spark delete`
-2. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：odps-spark-notebook-livy-test.oss-cn-shanghai-internal.aliyuncs.com)
+1. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：odps-spark-notebook-livy-test.oss-cn-shanghai-internal.aliyuncs.com)
 ```
-%%spark config
+%%maxcompute_spark
 {
-    "conf": {
+    "spark_conf": {
         "spark.hadoop.odps.cupid.trusted.services.access.list": "<bucket-name>.<oss-endpoint>",
         "spark.hadoop.fs.oss.accessKeyId": "***",
         "spark.hadoop.fs.oss.accessKeySecret": "***",
@@ -27,7 +26,6 @@
     }
 }
 ```
-3. 启动新的 Livy 会话`%maxcompute_spark`
 
 ## 三、使用第三方 Python 包
 1. 打包依赖（推荐使用 pyodps-pack），强烈建议指定 Python 版本为 3.11，因为 Livy Spark Session 默认使用 Python 3.11，保持一致可避免兼容性问题。参考文档：[PySpark Python 版本和依赖支持](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#3-%E5%88%A9%E7%94%A8-pyodps-pack-%E5%BF%AB%E6%8D%B7%E6%89%93%E5%8C%85)
@@ -46,9 +44,9 @@ add archive /path/to/<package-name> -f;
 ```
 3. 配置 Spark 使用该包（注意：PYTHONPATH 指向的是 pyodps-pack 自动生成的 packages 子目录）
 ```
-%%spark config
+%%maxcompute_spark
 {
-    "conf": {
+    "spark_conf": {
         "spark.hadoop.odps.cupid.resources": "<your_project>.<package-name>",
         "spark.executorEnv.PYTHONPATH": "./<your_project>.<package-name>/packages",
         "spark.yarn.appMasterEnv.PYTHONPATH": "./<your_project>.<package-name>/packages"
@@ -59,14 +57,14 @@ add archive /path/to/<package-name> -f;
 1. 上传资源（以 tar.gz 为例）`add archive /path/to/<package-name> -f;`
 2. 配置 Spark 加载资源，多个资源用英文逗号 "," 分隔。
 ```
-%%spark config
+%%maxcompute_spark
 {
-    "conf": {
+    "spark_conf": {
         "spark.hadoop.odps.cupid.resources": "<your_project>.<package-name>"
     }
 }
 ```
-✅ 可与 Python 包配置合并使用，都填写在 conf 参数中
+✅ 可与 Python 包配置合并使用，都填写在 spark_conf 参数中
 ## 五、高级配置
 1. 指定 Spark 版本，支持的版本包括：
 ```
@@ -76,18 +74,18 @@ spark-3.5.2-odps0.49.0
 ```
 设置方式如下：
 ```
-%%spark config
+%%maxcompute_spark
 {
-    "conf": {
+    "spark_conf": {
         "spark.hadoop.odps.spark.version": "spark-3.4.2-odps0.48.0"
     }
 }
 ```
 2. 禁用默认的 Python 3.11 环境（如需自定义）
 ```
-%%spark config
+%%maxcompute_spark
 {
-    "conf": {
+    "spark_conf": {
         "spark.hadoop.odps.spark.alinux3.enabled": "false"
     }
 }
@@ -117,3 +115,24 @@ plt.ylabel("Temperature")
 # 渲染图像到 Notebook（必须使用此命令，为 livy 的魔法命令）
 %matplot plt
 ```
+
+### 六、Livy相关配置
+可以参考[apache-livy conf](https://github.com/apache/incubator-livy/tree/master/conf)查看，但是大部分参数都不推荐改动，以下列出可以控制的参数：
++ `livy.server.access-control.enabled`
+  + **默认** true
+  + **配置说明** 是否开启权限控制，默认开启，不推荐关闭
++ `livy.server.max.alive.time`
+  + **默认** 3d
+  + **配置说明** livy server 最长存活时间，默认3天，可以修改，单位分别为 s,m,h,d
++ `livy.server.max.idle.time`
+  + **默认** 1h
+  + **配置说明** livy server 最长空闲时间，默认1小时，超过该时间没有任何 spark session 就会自动关闭，单位同上
++ `livy.server.session.timeout`
+  + **默认** 12h
+  + **配置说明** spark session 最长空闲时间，默认12小时，超过该时间没有任何 spark 任务执行就会自动关闭，单位同上
++ `livy.server.session.state-retain.sec`
+  + **默认** 12h
+  + **配置说明** spark session 过期后最长保留时间，默认12小时，关闭后超过该时间没有重启就会彻底销毁，单位同上
++ `livy.server.session.max-creation`
+  + **默认** 50
+  + **配置说明** 单个 livy server 可以同时存在的 session 数量上线，默认 50 个
