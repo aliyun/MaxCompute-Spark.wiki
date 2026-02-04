@@ -91,7 +91,7 @@ spark-3.5.2-odps0.49.0
     }
 }
 ```
-3. 使用 Matplotlib 绘图：先将 matplotlib 打包并上传（参考第二部分），然后在 Notebook 中绘图
+3. 使用 Matplotlib 绘图：先将 matplotlib 打包并上传（参考第三部分），然后在 Notebook 中绘图
 ```
 %%spark
 
