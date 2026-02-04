@@ -1,11 +1,12 @@
-## 一、使用自定义配置（非常重要，设置参数大部分情况要重启maxcompute_spark）
-1. 需要设置到 SparkConf 的参数请设置完之后重新启动（只有少部分参数可以动态生效，无需重启），先执行
-`%maxcompute_spark delete`
-2. 设置 SparkConf，例如开启三层模型，其余参数同理
+## 一、使用自定义配置（非常重要，设置参数都需要通过该方法，包括livy和spark的参数）
+1. 启动的时候设置 SparkConf，例如设置 livy 最长空闲时间(config 表示和 livy 相关的参数）和开启三层模型（spark_conf 表示和 spark 相关的参数），其余参数同理;
 ```
-%%spark config
+%%maxcompute_spark
 {
-    "conf": {
+    "config": {
+        "livy.server.max.idle.time": "10m"
+    },
+    "spark_conf": {
         "spark.sql.catalog.odps.enableNamespaceSchema": "true"
     }
 }
