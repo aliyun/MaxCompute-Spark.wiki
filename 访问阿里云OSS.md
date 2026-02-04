@@ -20,7 +20,7 @@ spark.hadoop.fs.oss.endpoint=oss-xxxxxx-internal.aliyuncs.com
 spark.hadoop.fs.oss.accessKeyId=xxx
 spark.hadoop.fs.oss.accessKeySecret=xxx
 ```
-其他版本spark样例代码如下：
+其他版本spark配置如下：
 ```
 spark.hadoop.fs.AbstractFileSystem.oss.impl=com.aliyun.emr.fs.oss.OSS
 spark.hadoop.fs.oss.impl=com.aliyun.emr.fs.oss.JindoOssFileSystem
