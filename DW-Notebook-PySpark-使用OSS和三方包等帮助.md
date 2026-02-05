@@ -43,7 +43,9 @@ pyodps-pack -r requirements.txt --python-version=3.11 -o <package-name>
 -- 在 odpscmd 中执行
 add archive /path/to/<package-name> -f;
 ```
-3. 配置 Spark 使用该包（注意：PYTHONPATH 指向的是 pyodps-pack 自动生成的 packages 子目录）
+3. 配置 Spark 使用该包
+> 注意：cupid.resources 如果有多个用 , 隔开，PYTHONPATH 如果有多个路径用 : 隔开
++ **重要说明** cupid.resources 参数的具体效果请参考[数据互通配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)，对 PYTHONPATH 有疑惑请参考[引用自定义 Python 包](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#%E5%BC%95%E7%94%A8%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84python%E5%8C%85)（****当前示例中 PYTHONPATH 带 packages 子目录是因为 pyodps-pack 打包会自动包含该子目录，如果是其他方式请明确你上传的包的目录结构再填写 PYTHONPATH****）
 ```
 %%maxcompute_spark
 {
