@@ -283,13 +283,18 @@ zip -r target_dir.zip target_dir/
 * 方式二：通过spark.hadoop.odps.cupid.resources参数引用zip包，并进行重命名，多个资源用逗号隔开
          参数示例：spark.hadoop.odps.cupid.resources=[替换project].target_dir.zip:target_dr 
 ```
-4. 任务配置参数:
+4. 任务配置参数并引入 Python 包（如果对文件位置有疑惑请参考[数据互通配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)，所以**请一定要知道自己上传的包内部的目录结构**）:
+> 注意：以下的 ./ 就表示当前工作目录 /workdir/。总而言之，请务必清楚自己上传的包的目录结构，并填写合理的 PYTHONPATH 环境变量和对应的 import 路径
 ```
-spark.executorEnv.PYTHONPATH=.    
-spark.yarn.appMasterEnv.PYTHONPATH=.
-``` 
+## 1. 第一种情况：假设当前 target_dir.zip 的子目录结构为 target_dir.zip/sub/target_module
+spark.executorEnv.PYTHONPATH=./target_dir
+spark.yarn.appMasterEnv.PYTHONPATH=./target_dir
+# 引入 Python 包
+from sub import target_module.xxx
 
-5. 代码引入Python包
-```
-from target_dr import xxx
+## 2. 第二种情况：假设当前 target_dir.zip 的子目录结构为 target_dir.zip/target_module
+spark.executorEnv.PYTHONPATH=./
+spark.yarn.appMasterEnv.PYTHONPATH=./
+# 引入 Python 包
+from target_module import xxx
 ``` 
