@@ -7,11 +7,11 @@ MaxCompute Spark支持用户使用原生的Spark本地模式，便于用户进�
 #### 步骤1. 下载并解压spark客户端
 详见[Spark客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%B8%8B%E8%BD%BD%E5%AE%A2%E6%88%B7%E7%AB%AF)
 ```
-wget https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.1.tar.gz
-tar zxvf spark-3.1.1-odps0.47.0.tar.gz
+wget https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.0-client.tar.gz
+tar zxvf spark-3.1.1-odps0.47.0-client.tar.gz
 ```
 ![image1](resources/idea-local-1.png)
-#### 步骤2. 在spark-3.1.1-odps0.34.1/conf下创建odps.conf文件，并添加配置
+#### 步骤2. 在spark-3.1.1-odps0.47.0-client/conf下创建odps.conf文件，并添加配置
 ```
 touch odps.conf
 vim odps.conf
@@ -65,11 +65,11 @@ https://github.com/aliyun/MaxCompute-Spark/tree/master/spark-3.x
 
 #### 步骤1. 下载并解压spark包 [同IDEA调试步骤1]
 
-#### 步骤2. 在spark-3.1.1-odps0.34.1/conf下创建odps.conf文件，并添加配置 [同IDEA调试步骤2]
+#### 步骤2. 在spark-3.1.1-odps0.47.0-client/conf下创建odps.conf文件，并添加配置 [同IDEA调试步骤2]
 
 #### 步骤3. 修改spark-defaults.conf
 ```
-cd spark-3.1.1-odps0.34.1/conf
+cd spark-3.1.1-odps0.47.0-client/conf
 vim spark-defaults.conf
 
 去掉以下配置注释
@@ -82,14 +82,14 @@ spark.master = local[*]
 ```
 ![image12](resources/local-12.jpg)
 
-#### 步骤4. 添加HADOOP_CONF_DIR环境变量为spark-3.1.1-odps0.34.1/conf
+#### 步骤4. 添加HADOOP_CONF_DIR环境变量为spark-3.1.1-odps0.47.0-client/conf
 ```
-export HADOOP_CONF_DIR=/PATH/TO/spark-3.1.1-odps0.34.1/conf
+export HADOOP_CONF_DIR=/PATH/TO/spark-3.1.1-odps0.47.0-client/conf
 ```
 
 #### 步骤5. 打开pyspark shell
 ```
-cd spark-3.1.1-odps0.34.1
+cd spark-3.1.1-odps0.47.0-client
 ./bin/pyspark
 ```
 ![image13](resources/local-13.jpg)
