@@ -10,7 +10,7 @@ MaxCompute Spark支持用户使用原生的Spark本地模式，便于用户进�
 wget https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.1.tar.gz
 tar zxvf spark-3.1.1-odps0.47.0.tar.gz
 ```
-![image1](resources/local-1.png)
+![image1](resources/idea-local-1.png)
 #### 步骤2. 在spark-3.1.1-odps0.34.1/conf下创建odps.conf文件，并添加配置
 ```
 touch odps.conf
@@ -22,8 +22,8 @@ odps.end.point = [替换为实际endpoint]
 odps.access.id = [替换为实际access id]
 odps.access.key = [替换为实际access key]
 ```
-![image2](resources/local-2.png)
-![image3](resources/local-3.png)
+![image2](resources/idea-local-2.png)
+![image3](resources/idea-local-3.png)
 
 #### 步骤3. 通过IDEA打开以下示例项目
 ```
@@ -41,20 +41,20 @@ https://github.com/aliyun/MaxCompute-Spark/tree/master/spark-3.x
 
 - 选择步骤1解压的spark/jars目录
 
-![image6](resources/local-6.png)
+![image6](resources/idea-local-6.png)
 
 - 点击OK确认添加
 
-![image7](resources/local-7.png)
+![image7](resources/idea-local-7.png)
 
 #### 步骤5. 添加ODPS_CONF_FILE环境变量
 - 点击Edit Configurations
 
-![image8](resources/local-8.png)
+![image8](resources/idea-local-8.png)
 
 - 添加ODPS_CONF_FILE，Name为ODPS_CONF_FILE，Value为步骤2创建的odps.conf文件位置
 
-![image9](resources/local-9.png)
+![image9](resources/idea-local-9.png)
 
 #### 步骤6. 运行任务
 ![image10](resources/local-10.jpg)
