@@ -50,6 +50,7 @@ https://github.com/aliyun/MaxCompute-Spark/tree/master/spark-3.x
 #### 步骤5. 添加ODPS_CONF_FILE环境变量
 - 点击Edit Configurations
 
+![image7.9](resources/local-8.jpg)
 ![image8](resources/idea-local-8.png)
 
 - 添加ODPS_CONF_FILE，Name为ODPS_CONF_FILE，Value为步骤2创建的odps.conf文件位置
