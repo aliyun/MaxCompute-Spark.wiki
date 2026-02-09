@@ -8,7 +8,7 @@ MaxCompute Spark支持用户使用原生的Spark本地模式，便于用户进�
 详见[Spark客户端下载](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%B8%8B%E8%BD%BD%E5%AE%A2%E6%88%B7%E7%AB%AF)
 ```
 wget https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.1.tar.gz
-tar zxvf spark-3.1.1-odps0.47.1.tar.gz
+tar zxvf spark-3.1.1-odps0.47.0.tar.gz
 ```
 ![image1](resources/local-1.jpg)
 #### 步骤2. 在spark-3.1.1-odps0.34.1/conf下创建odps.conf文件，并添加配置
