@@ -15,7 +15,7 @@
 2. 如果需要修改conf，只需要重新执行上述代码即可（需要注意的是重启 spark session 会丢失之前的会话状态）
 
 ## 二、使用 OSS 存储
-1. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：odps-spark-notebook-livy-test.oss-cn-shanghai-internal.aliyuncs.com)
+1. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：oss-cn-shanghai-internal.aliyuncs.com)
 ```
 %%maxcompute_spark
 {
