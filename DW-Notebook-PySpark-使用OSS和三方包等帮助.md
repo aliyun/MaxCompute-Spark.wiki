@@ -16,6 +16,7 @@
 
 ## 二、使用 OSS 存储
 1. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：oss-cn-shanghai-internal.aliyuncs.com)
+**注意**：请不要在 Notebook 中设置`spark.hadoop.fs.oss.impl`和`spark.hadoop.fs.AbstractFileSystem.oss.impl`这两个参数!!!
 ```
 %%maxcompute_spark
 {
