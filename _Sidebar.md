@@ -68,4 +68,4 @@
     + [Use Open-Source ML Libs](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-mmlspark-and-analytics-zoo)
   + Job Runtime
     + [Resource Allocation](https://github.com/aliyun/MaxCompute-Spark/wiki/Resource-Allocation)
-    + [Requiring External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Requiring-External-Files)
+    + [Reference External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Requiring-External-Files)
