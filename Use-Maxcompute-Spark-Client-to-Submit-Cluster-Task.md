@@ -40,26 +40,26 @@ export HADOOP_CONF_DIR=$SPARK_HOME/conf
 <h1 id="3">Set spark-defaults.conf</h1>
 
 + After first downloading the MaxCompute Spark client, configure spark-defaults.conf located in $SPARK_HOME/conf/.
-+ Set Endpoints according to your MaxCompute project’s region. Refer to[MaxCompute EndPoint](https://help.aliyun.com/zh/maxcompute/user-guide/endpoints)
++ Set Endpoints according to your MaxCompute project’s region. Refer to [MaxCompute EndPoint](https://help.aliyun.com/zh/maxcompute/user-guide/endpoints)
   + spark.hadoop.odps.end.point: Endpoint for job submission. Use VPC Endpoint if the Spark client runs in a VPC; otherwise, use Public Endpoint.
   + spark.hadoop.odps.runtime.end.point: Endpoint for job execution. Set to the Intranet Endpoint.
-+ For full configuration details, see [General Configuration](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE) and version-specific guides.
++ For full configuration details, see [General Configuration](https://github.com/aliyun/MaxCompute-Spark/wiki/General-Configuration) and version-specific guides.
 ```
 # spark-defaults.conf
 # Typically, only MaxCompute account information needs to be filled in the default template  
-spark.hadoop.odps.project.name = [设置为运行任务的MaxCompute项目名]
-spark.hadoop.odps.access.id = [设置账号AccessId]
-spark.hadoop.odps.access.key = [设置账号AccessKey]
-spark.hadoop.odps.end.point = [设置为提交任务所需的MaxCompute EndPoint]
-spark.hadoop.odps.runtime.end.point = [设置为运行任务所需的MaxCompute EndPoint]
+spark.hadoop.odps.project.name = [Set to the MaxCompute project name where the job will run]  
+spark.hadoop.odps.access.id = [Set your AccessKey ID]  
+spark.hadoop.odps.access.key = [Set your AccessKey Secret]  
+spark.hadoop.odps.end.point = [Set the MaxCompute endpoint for job submission]  
+spark.hadoop.odps.runtime.end.point = [Set the MaxCompute endpoint for job execution]  
 
-#########-------Ensure Kube mode Enabled-------##########
-spark.hadoop.odps.kube.mode=true
-spark.hadoop.odps.cupid.data.proxy.enable=true
-spark.hadoop.odps.cupid.fuxi.shuffle.enable=true
-spark.hadoop.odps.spark.version=<根据具体的spark-version决定，不填写默认跟随client版本>
-spark.hadoop.odps.spark.libs.public.enable=true
-spark.eventLog.enabled=true
+#########-------Ensure Kube mode Enabled-------##########  
+spark.hadoop.odps.kube.mode=true  
+spark.hadoop.odps.cupid.data.proxy.enable=true  
+spark.hadoop.odps.cupid.fuxi.shuffle.enable=true  
+spark.hadoop.odps.spark.version=<Specify based on your Spark version; if omitted, it defaults to the client's built-in version>  
+spark.hadoop.odps.spark.libs.public.enable=true  
+spark.eventLog.enabled=true  
 spark.eventLog.dir=/workdir/eventlog/
 
 #########-------Catalog Configuration Notes-------##########
