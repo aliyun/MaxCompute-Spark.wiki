@@ -61,3 +61,4 @@
   + Access External Services
     + [Access AlibabaCloud VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-VPC)
     + [Access AlibabaCloud OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-OSS)
+    + [Access Public Internet](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-Public-Internet)
