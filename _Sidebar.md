@@ -54,3 +54,5 @@
   + [Spark 3.1.1](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-3.1.1)
   + [Spark 2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-2.4.5)
   + [Spark 2.3.0](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-2.3.0)
+* Job Diagnostics
+  + [Logview](https://github.com/aliyun/MaxCompute-Spark/wiki/Logview-EN)
