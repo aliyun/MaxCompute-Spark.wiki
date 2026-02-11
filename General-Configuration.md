@@ -1,9 +1,9 @@
 # Configuration for Each Spark Version
 
-- [Spark-2.3.0](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.3.0-%E4%BD%BF%E7%94%A8)  
-- [Spark-2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.4.5-%E4%BD%BF%E7%94%A8)  
-- [Spark-3.1.1](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.1.1-%E4%BD%BF%E7%94%A8)  
-- [Spark-3.4.2 & 3.5.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.4.2-&-3.5.2-%E4%BD%BF%E7%94%A8)
+- [Spark-2.3.0](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-2.3.0)  
+- [Spark-2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-2.4.5)  
+- [Spark-3.1.1](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.1.1)  
+- [Spark-3.4.2 & 3.5.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-3.4.2-&-3.5.2)
 
 ## MaxCompute Account-Related Configurations
 
