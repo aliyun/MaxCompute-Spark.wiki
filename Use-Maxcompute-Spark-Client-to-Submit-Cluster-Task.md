@@ -12,7 +12,7 @@ see [Download Spark Client](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%
 
 <h1 id="2">Set Environment Variables</h1>
 
-* SET JAVA_HOME
+* Set JAVA_HOME
 
 ```
 # use JDK 1.8
@@ -21,7 +21,7 @@ export CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-* SET SPARK_HOME
+* Set SPARK_HOME
 
 ```
 # Download and extract the MaxCompute Spark client to any local directory  
