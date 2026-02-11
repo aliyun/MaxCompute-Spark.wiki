@@ -2,7 +2,7 @@
 
 * 使用Dataworks提交任务，直接选择Spark 3.x即可
 
-* 使用Spark客户端提交任务，添加以下参数指定版本，客户端[下载](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.34.1/spark-3.1.1-odps0.34.1.tar.gz)
+* 使用Spark客户端提交任务，添加以下参数指定版本，客户端[下载](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.0-client.tar.gz)
 ```
 # 用于开启kube模式和eventlog
 spark.hadoop.odps.kube.mode=true
