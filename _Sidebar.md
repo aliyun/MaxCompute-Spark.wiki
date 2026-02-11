@@ -65,3 +65,4 @@
   + PySpark
     + [Python Version and Dependency](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python-Version-and-Dependency-Support)
     + [DW Notebook Usage Help](https://github.com/aliyun/MaxCompute-Spark/wiki/DW-Notebook-Usage-Help)
+    + [Use Open-Source ML Libs](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-mmlspark-and-analytics-zoo)
