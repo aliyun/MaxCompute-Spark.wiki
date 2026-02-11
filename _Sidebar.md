@@ -67,7 +67,7 @@
     + [Use Open-Source ML Libs](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-mmlspark-and-analytics-zoo)
   + Job Runtime
     + [Resource Allocation](https://github.com/aliyun/MaxCompute-Spark/wiki/Resource-Allocation)
-    + [Reference External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Requiring-External-Files)
+    + [Reference External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Reference-External-Files)
     + [Runtime OOM](https://github.com/aliyun/MaxCompute-Spark/wiki/Runtime-OOM)
     + [Class Conflict](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Class-Confilct)
   + [Other FAQ](https://github.com/aliyun/MaxCompute-Spark/wiki/Other-FAQ)
