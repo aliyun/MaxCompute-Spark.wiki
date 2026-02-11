@@ -57,3 +57,5 @@
 * Job Diagnostics
   + [Logview](https://github.com/aliyun/MaxCompute-Spark/wiki/Logview-EN)
   + [SparkUI](https://github.com/aliyun/MaxCompute-Spark/wiki/SparkUI-Diagnostics)
+* FAQ
+  + [Access AlibabaCloud VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-VPC)
