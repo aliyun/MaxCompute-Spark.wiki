@@ -47,3 +47,4 @@
     + [Spark on Dataworks](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks-EN)
 * Develop Example
   + [Java/Scala](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Example)
+  + [PySpark](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Example)
