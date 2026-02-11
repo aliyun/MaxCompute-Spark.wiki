@@ -8,7 +8,7 @@ Quick Navigation
 
 <h1 id="1">Dwonload MaxCompute Spark Client</h1>
 
-see [Download Spark Client](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
+see [Download Spark Client](https://github.com/aliyun/MaxCompute-Spark/wiki/Download-Spark-Client)
 
 <h1 id="2">Set Environment Variables</h1>
 
