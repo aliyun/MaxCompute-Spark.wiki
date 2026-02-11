@@ -280,11 +280,11 @@
 ## Other MaxCompute Configurations
 
 * `spark.hadoop.odps.cupid.eni.enable` & `spark.hadoop.odps.cupid.eni.info`  
-  + **Description**: Used for VPC configuration. See [Access Alibaba Cloud VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-VPC).
+  + **Description**: Used for VPC configuration. See [Access AlibabaCloud VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-VPC).
 
 * `spark.hadoop.odps.cupid.trusted.services.access.list`  
   + **Default**: None  
-  + **Description**: Configure this if network connectivity fails when accessing inter-cloud-product endpoints from Spark clusters. See [Access OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-OSS).
+  + **Description**: Configure this if network connectivity fails when accessing inter-cloud-product endpoints from Spark clusters. See [Access AlibabaCloud OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-OSS).
 
 * `spark.hadoop.odps.cupid.smartnat.enable`  
   + **Default**: `false`  
