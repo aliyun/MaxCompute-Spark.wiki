@@ -35,7 +35,6 @@
     + [类冲突问题](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
   + [其他问题](https://github.com/aliyun/MaxCompute-Spark/wiki/%E5%85%B6%E4%BB%96%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 <!-- English Documentation -->
-* English Docs
 * [Feature Release](https://github.com/aliyun/MaxCompute-Spark/wiki/Feature-Release)
 * Quick Start
   + Use Spark Client
@@ -70,3 +69,4 @@
     + [Resource Allocation](https://github.com/aliyun/MaxCompute-Spark/wiki/Resource-Allocation)
     + [Reference External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Requiring-External-Files)
     + [Runtime OOM](https://github.com/aliyun/MaxCompute-Spark/wiki/Runtime-OOM)
+    + [Class Conflict](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Class-Confilct)
