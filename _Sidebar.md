@@ -69,3 +69,4 @@
   + Job Runtime
     + [Resource Allocation](https://github.com/aliyun/MaxCompute-Spark/wiki/Resource-Allocation)
     + [Reference External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Requiring-External-Files)
+    + [Runtime OOM](https://github.com/aliyun/MaxCompute-Spark/wiki/Runtime-OOM)
