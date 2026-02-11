@@ -32,7 +32,7 @@
 
 * `spark.hadoop.odps.runtime.end.point`  
   + **Recommended**: Use the region-specific inter-cloud-product endpoint. See:  
-    [Endpoint Reference (Inter-Cloud-Product Connection)](https://help.aliyun.com/zh/maxcompute/user-guide/endpoints?spm=a2c4g.11186623.0.i2#75c00d1596hkv)  
+    [Endpoint Reference (Inter-Cloud-Product Connection)](https://help.aliyun.com/zh/maxcompute/user-guide/endpoints?spm=a2c4g.11186623.0.i2#ac5711feda0wk:~:text=%E4%BA%A7%E5%93%81%E4%BA%92%E8%81%94-,EndPoint,-%E9%99%84%E5%BD%95%EF%BC%9A%E6%8E%A7%E5%88%B6%E5%8F%B0%E6%9F%A5%E7%9C%8B)  
   + **Example**: `Hangzhou Region: https://service.cn-hangzhou-intranet.maxcompute.aliyun-inc.com/api`  
   + **Description**: Must be set to the inter-cloud-product endpoint. No configuration needed for DataWorks submissions.
 
