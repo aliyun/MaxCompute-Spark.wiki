@@ -43,3 +43,5 @@
     + [Cluster Mode](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Maxcompute-Spark-Client-to-Submit-Cluster-Task)
     + [Local Mode](https://github.com/aliyun/MaxCompute-Spark/wiki/Local-Mode-Debug)
     + [Spark Launcher Run](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-Launcher)
+  + Use Dataworks Spark
+    + [Spark on Dataworks](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks(EN))
