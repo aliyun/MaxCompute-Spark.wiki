@@ -23,9 +23,9 @@ A URL starting with `logview.odps.aliyun.com` is called **LogView**, which provi
 ### Troubleshooting with LogView
 
 * When opening LogView, first check **Driver StdErr/StdOut** for errors—critical issues usually appear here:
-  + **Timeouts when connecting to external services**: Refer to the [VPC access documentation](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91VPC) to verify your job configuration.
-  + **"Class or method not found" errors**: Check your job packaging against the [class conflict troubleshooting guide](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala%E7%B1%BB%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98).
-  + **Executor connection failures or "chunk not found" errors**: Inspect Executor logs for potential **OOM (Out-of-Memory)** issues—see the [OOM troubleshooting guide](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%BF%90%E8%A1%8C%E6%97%B6OOM%E9%97%AE%E9%A2%98).
+  + **Timeouts when connecting to external services**: Refer to the [VPC access documentation](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-VPC) to verify your job configuration.
+  + **"Class or method not found" errors**: Check your job packaging against the [class conflict troubleshooting guide](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Class-Confilct).
+  + **Executor connection failures or "chunk not found" errors**: Inspect Executor logs for potential **OOM (Out-of-Memory)** issues—see the [OOM troubleshooting guide](https://github.com/aliyun/MaxCompute-Spark/wiki/Runtime-OOM).
   + **"System internal error" messages**: These may stem from misconfiguration or platform-side issues; escalate to development teams if needed.
 
 * If an **Executor exits abnormally**, its status in LogView will be **Failed**—prioritize reviewing logs from these workers.
