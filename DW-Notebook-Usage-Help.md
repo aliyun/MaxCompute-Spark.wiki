@@ -125,7 +125,7 @@
    ```
 
 3. **Use Matplotlib for plotting**:  
-   First, package and upload `matplotlib` (see [Section 3](https://github.com/aliyun/MaxCompute-Spark/wiki/DW-Notebook-PySpark-%E4%BD%BF%E7%94%A8OSS%E5%92%8C%E4%B8%89%E6%96%B9%E5%8C%85%E7%AD%89%E5%B8%AE%E5%8A%A9#%E4%B8%89%E4%BD%BF%E7%94%A8%E7%AC%AC%E4%B8%89%E6%96%B9-python-%E5%8C%85)), then plot in your Notebook:
+   First, package and upload `matplotlib` (see [Section 3](https://github.com/aliyun/MaxCompute-Spark/wiki/DW-Notebook-Usage-Help#3-using-third-party-python-packages)), then plot in your Notebook:
    ```python
    %%spark
 
