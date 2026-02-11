@@ -1,16 +1,16 @@
-快速导航
-  + [下载MaxCompute Spark客户端](#1)
-  + [设置环境变量](#2)
-  + [配置spark-defaults.conf](#3)
-  + [准备项目工程](#4)
-  + [SparkPi 冒烟测试](#5)
+Quick Navigation
+  + [Download MaxCompute Spark Client](#1)
+  + [Set Environment Variables](#2)
+  + [Set spark-defaults.conf](#3)
+  + [Prepare Project Workspace](#4)
+  + [SparkPi Smoke Test](#5)
 -----------------
 
 <h1 id="1">Dwonload MaxCompute Spark Client</h1>
 
 see [Download Spark Client](https://github.com/aliyun/MaxCompute-Spark/wiki/%E4%B8%8B%E8%BD%BDSpark%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
-<h1 id="2">Set Environment Values</h1>
+<h1 id="2">Set Environment Variables</h1>
 
 * SET JAVA_HOME
 
@@ -37,7 +37,7 @@ export PATH=$SPARK_HOME/bin:$PATH
 export HADOOP_CONF_DIR=$SPARK_HOME/conf
 ```
 
-<h1 id="3">set spark-defaults.conf</h1>
+<h1 id="3">Set spark-defaults.conf</h1>
 
 + After first downloading the MaxCompute Spark client, configure spark-defaults.conf located in $SPARK_HOME/conf/.
 + Set Endpoints according to your MaxCompute project’s region. Refer to[MaxCompute EndPoint](https://help.aliyun.com/zh/maxcompute/user-guide/endpoints)
