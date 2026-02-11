@@ -3,7 +3,7 @@
 * **Submitting jobs via DataWorks**: Simply select **Spark 3.x** when creating the node.
 
 * **Submitting jobs via Spark client**: Add the following parameters to specify the version.  
-  Download the client [here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.34.1/spark-3.1.1-odps0.34.1.tar.gz):
+  Download the client [here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.0-client.tar.gz):
   ```
   # Enable kube mode and event logging
   spark.hadoop.odps.kube.mode=true
