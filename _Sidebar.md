@@ -45,3 +45,5 @@
     + [Spark Launcher Run](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-Launcher)
   + Use Dataworks Spark
     + [Spark on Dataworks](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks-EN)
+* Develop Example
+  + [Java/Scala](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Example)
