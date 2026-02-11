@@ -52,3 +52,4 @@
   + [General Configuration](https://github.com/aliyun/MaxCompute-Spark/wiki/General-Configuration)
   + [Spark 3.4.2 & 3.5.2](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-3.4.2-&-3.5.2)
   + [Spark 3.1.1](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-3.1.1)
+  + [Spark 2.4.5](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Spark-2.4.5)
