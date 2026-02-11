@@ -55,7 +55,7 @@
 
 * `spark.hadoop.odps.spark.version`  
   + **Default**: None  
-  + **Description**: Specifies the Spark version used for job submission. Available versions are listed in [Feature Releases](https://github.com/aliyun/MaxCompute-Spark/wiki/%E5%8A%9F%E8%83%BD%E5%8F%91%E5%B8%83).  
+  + **Description**: Specifies the Spark version used for job submission. Available versions are listed in [Feature Releases](https://github.com/aliyun/MaxCompute-Spark/wiki/Feature-Release).  
   + **Example**: `spark-3.1.1-odps0.35.0`  
   + **Note**: **When submitting via Spark client, you must also set `spark.hadoop.odps.spark.libs.public.enable` to `true`.**
 
