@@ -70,3 +70,4 @@
     + [Reference External Files](https://github.com/aliyun/MaxCompute-Spark/wiki/Requiring-External-Files)
     + [Runtime OOM](https://github.com/aliyun/MaxCompute-Spark/wiki/Runtime-OOM)
     + [Class Conflict](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Class-Confilct)
+  + [Other FAQ](https://github.com/aliyun/MaxCompute-Spark/wiki/Other-FAQ)
