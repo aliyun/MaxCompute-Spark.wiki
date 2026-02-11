@@ -5,7 +5,7 @@ MaxCompute Spark allows users to leverage native Spark local mode, facilitating 
 <h2 id="2">Debugging with IDEA</h2>
 
 #### Step 1. Download and extract the Spark client  
-See [Spark Client Download](https://github.com/aliyun/MaxCompute-Spark/wiki/02.-%E4%B8%8B%E8%BD%BD%E5%AE%A2%E6%88%B7%E7%AB%AF)
+See [Spark Client Download](https://github.com/aliyun/MaxCompute-Spark/wiki/Download-Spark-Client)
 ```
 wget https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.1.1-odps0.47.0/spark-3.1.1-odps0.47.0-client.tar.gz
 tar zxvf spark-3.1.1-odps0.47.0-client.tar.gz
