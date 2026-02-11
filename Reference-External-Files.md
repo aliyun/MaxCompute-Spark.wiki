@@ -29,7 +29,7 @@ MaxCompute Spark supports native Apache Spark options such as `--jars` and `--py
   - ⚠️ If you need the archive contents extracted **directly into the current working directory** (so you can reference `"./xxx/..."`), use the <b>`spark.hadoop.odps.cupid.resources`</b> configuration described below instead.
 </pre>
 
-* **Via DataWorks**: Add required resources to your node. See [documentation](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks).
+* **Via DataWorks**: Add required resources to your node. See [documentation](https://github.com/aliyun/MaxCompute-Spark/wiki/Spark-on-Dataworks-EN).
 
 ### MaxCompute Resource
 
