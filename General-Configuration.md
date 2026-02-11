@@ -280,11 +280,11 @@
 ## Other MaxCompute Configurations
 
 * `spark.hadoop.odps.cupid.eni.enable` & `spark.hadoop.odps.cupid.eni.info`  
-  + **Description**: Used for VPC configuration. See [Accessing Alibaba Cloud VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91VPC).
+  + **Description**: Used for VPC configuration. See [Access Alibaba Cloud VPC](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-VPC).
 
 * `spark.hadoop.odps.cupid.trusted.services.access.list`  
   + **Default**: None  
-  + **Description**: Configure this if network connectivity fails when accessing inter-cloud-product endpoints from Spark clusters. See [Accessing OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E9%98%BF%E9%87%8C%E4%BA%91OSS#%E7%BD%91%E7%BB%9C%E7%99%BD%E5%90%8D%E5%8D%95%E9%85%8D%E7%BD%AE).
+  + **Description**: Configure this if network connectivity fails when accessing inter-cloud-product endpoints from Spark clusters. See [Access OSS](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-AlibabaCloud-OSS).
 
 * `spark.hadoop.odps.cupid.smartnat.enable`  
   + **Default**: `false`  
@@ -292,7 +292,7 @@
 
 * `spark.hadoop.odps.cupid.internet.access.list`  
   + **Default**: None  
-  + **Description**: When public internet access is enabled, a whitelist must be configured to allow access. See [Accessing Public Internet](https://github.com/aliyun/MaxCompute-Spark/wiki/%E8%AE%BF%E9%97%AE%E5%85%AC%E7%BD%91).
+  + **Description**: When public internet access is enabled, a whitelist must be configured to allow access. See [Access Public Internet](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-Public-Internet).
 
 * `spark.hadoop.odps.spark.alinux3.enabled`  
   + **Default**: `false`  
