@@ -48,3 +48,5 @@
 * Develop Example
   + [Java/Scala](https://github.com/aliyun/MaxCompute-Spark/wiki/Java-Scala-Example)
   + [PySpark](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Example)
+* Configuration Description
+  + [General Configuration](https://github.com/aliyun/MaxCompute-Spark/wiki/General-Configuration)
