@@ -41,7 +41,7 @@
 
 1. **Package dependencies** (recommended: use `pyodps-pack`).  
    > **Strongly recommend specifying Python 3.11**, as the Livy Spark Session uses Python 3.11 by default—matching versions avoids compatibility issues.  
-   See: [PySpark Python Version and Dependency Support](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#3-%E5%88%A9%E7%94%A8-pyodps-pack-%E5%BF%AB%E6%8D%B7%E6%89%93%E5%8C%85)
+   See: [PySpark Python Version and Dependency Support](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python-Version-and-Dependency-Support)
 
    ```bash
    # Install pyodps
@@ -64,8 +64,8 @@
    > - Multiple resources in `cupid.resources` are separated by `,`.  
    > - Multiple paths in `PYTHONPATH` are separated by `:`.  
    > - **Critical**: The `packages` subdirectory in `PYTHONPATH` is **specific to `pyodps-pack` output**. If you use other packaging methods, inspect your ZIP structure and adjust `PYTHONPATH` accordingly.  
-   >   - Reference: [Data Interoperability Configuration](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)  
-   >   - Reference: [Using Custom Python Packages](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#%E5%BC%95%E7%94%A8%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84python%E5%8C%85)
+   >   - Reference: [Data Interoperability Configuration](https://github.com/aliyun/MaxCompute-Spark/wiki/General-Configuration#maxcompute-data-interoperability-configurations)  
+   >   - Reference: [Using Custom Python Packages](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python-Version-and-Dependency-Support#referencing-custom-python-packages)
 
    ```json
    %%maxcompute_spark
