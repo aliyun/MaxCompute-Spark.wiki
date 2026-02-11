@@ -38,4 +38,5 @@
 * English Docs
 * Quick Start
   + Use Spark Client
+    + [Download Client](https://github.com/aliyun/MaxCompute-Spark/wiki/Download-Spark-Client)
     + [Cluster Mode](https://github.com/aliyun/MaxCompute-Spark/wiki/Use-Maxcompute-Spark-Client-to-Submit-Cluster-Task)
