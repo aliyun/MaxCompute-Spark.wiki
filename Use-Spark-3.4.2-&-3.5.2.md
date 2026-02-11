@@ -12,7 +12,7 @@
   ```
 
 * **Submitting jobs via Spark client**: Add the following parameters to specify the version.  
-  Download the client [here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/3.4.2/spark-3.4.2-odps0.48.0.tar.gz):
+  Download the client [here](https://github.com/aliyun/MaxCompute-Spark/wiki/Download-Spark-Client):
   ```
   # Enable kube mode and event logging
   spark.hadoop.odps.kube.mode=true
