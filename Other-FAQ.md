@@ -1,6 +1,6 @@
 This document lists common issues and error codes. Users can quickly search this page by keywords to find corresponding solutions. If your issue isn’t covered, please contact the development team for support.
 
-Refer to: [How to View Driver ERROR Logs](https://github.com/aliyun/MaxCompute-Spark/wiki/05.-%E4%BD%9C%E4%B8%9A%E8%AF%8A%E6%96%AD)
+Refer to: [How to View Driver ERROR Logs](https://github.com/aliyun/MaxCompute-Spark/wiki/Logview-EN#diagnosing-jobs-with-logview)
 
 ## Project Self-Checklist !!! (Highly Recommended) !!!
 
