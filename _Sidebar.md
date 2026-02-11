@@ -64,3 +64,4 @@
     + [Access Public Internet](https://github.com/aliyun/MaxCompute-Spark/wiki/Access-Public-Internet)
   + PySpark
     + [Python Version and Dependency](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python-Version-and-Dependency-Support)
+    + [DW Notebook Usage Help](https://github.com/aliyun/MaxCompute-Spark/wiki/DW-Notebook-Usage-Help)
