@@ -28,14 +28,14 @@ spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/p
 #### 专有云使用Python 3.7.9：
 第一步：下载预先打包的Python包 [Here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/python/python-3.7.9-ucs4.tar.gz)
 
-第二步：通过odpscmd执行以下命令上传到Project中
+第二步：通过odpscmd执行以下命令上传到目标Project中
 ```
 add archive /path/to/python-3.7.9-ucs4.tar.gz;
 ```
 第三步：作业添加参数配置
 ```
-spark.hadoop.odps.cupid.resources = [替换为上传的Project].python-3.7.9-ucs4.tar.gz
-spark.pyspark.python = ./[替换为上传的Project].python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3
+spark.hadoop.odps.cupid.resources = [替换为目标Project].python-3.7.9-ucs4.tar.gz
+spark.pyspark.python = ./[替换为目标Project].python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3
 ```
 
 ### 2. 上传单个wheel包
