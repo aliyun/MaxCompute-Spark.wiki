@@ -1,32 +1,42 @@
 ## Package依赖
 很多情况下pyspark依赖其他python库/插件/项目，由于odps集群无法自由安装python库，需在本地打包后通过spark-submit上传。对于特定依赖，打包环境需跟线上环境保持一致。我们提供了以下多种打包方式：
 
-* 方案一：不打包直接采用公共资源（无需上传额外资源，只能使用默认提供的python环境）
+* 方案一：使用预先打包的Python资源（只能使用默认提供的python环境）
+
+  1. 公共云：直接通过参数引用
+  2. 专有云：下载预先打包的Python包，上传到Project中后，再通过参数引用
 * 方案二：上传单个wheel包（适用于需要的额外python依赖数量较少、较为简单）
 * 方案三：利用pyodps-pack快捷打包
 * 方案四：利用脚本一键生成python环境（基于docker提供当前流行的若干版本的python环境，结合用户提供的requirements文件，利用脚本一键生成完整python包）
 * 方案五：利用docker容器打包Python环境（可以任意选择python版本，docker容器只是提供了一个linux环境，最终需要把python环境上传到Maxcompute的资源中）
 
-### 1. 不打包直接采用公共资源
-#### 默认提供的python 2.7.13环境配置
+### 1. 使用预先打包的Python资源
+#### 公共云默认提供的Python 2.7.13环境配置
 ```
 spark.hadoop.odps.cupid.resources = public.python-2.7.13-ucs4.tar.gz
 spark.pyspark.python = ./public.python-2.7.13-ucs4.tar.gz/python-2.7.13-ucs4/bin/python
 ```
 三方库List: [Here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/pyspark/py27/py27-default_req.txt)
 
-#### 默认提供的python 3.6.12环境配置
-```
-spark.hadoop.odps.cupid.resources = public.python-3.6.12.tar.gz
-spark.pyspark.python = ./public.python-3.6.12.tar.gz/python-3.6.12/bin/python3
-```
-
-#### 默认提供的python 3.7.9环境配置
+#### 公共云默认提供的Python 3.7.9环境配置
 ```
 spark.hadoop.odps.cupid.resources = public.python-3.7.9-ucs4.tar.gz
 spark.pyspark.python = ./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3
 ```
 三方库List: [Here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/pyspark/py37/py37-default_req.txt)
+
+#### 专有云使用Python 3.7.9：
+第一步：下载预先打包的Python包 [Here](https://odps-repo.oss-cn-hangzhou.aliyuncs.com/spark/python/python-3.7.9-ucs4.tar.gz)
+
+第二步：通过odpscmd执行以下命令上传到Project中
+```
+add archive /path/to/python-3.7.9-ucs4.tar.gz;
+```
+第三步：作业添加参数配置
+```
+spark.hadoop.odps.cupid.resources = [替换为上传的Project].python-3.7.9-ucs4.tar.gz
+spark.pyspark.python = ./[替换为上传的Project].python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3
+```
 
 ### 2. 上传单个wheel包
 如果依赖较为简单，则可以只上传单个wheel包，通常需要选用manylinux版本，wheel包下载地址：https://pypi.org/
