@@ -1,12 +1,13 @@
 ## 一、使用自定义配置（非常重要，设置参数都需要通过该方法，包括livy和spark的参数）
 > 如果执行 %%maxcompute_spark 后提示 dataworks-magic 版本需要升级，请确保升级后再使用以下功能，否则可能不生效！！！
-1. 启动的时候设置 SparkConf，例如设置 livy 最长空闲时间（config 表示和 livy 相关的参数）和开启三层模型（spark_conf 表示和 spark 相关的参数），其余参数同理;
+1. 启动的时候设置 SparkConf，例如设置 livy 最长空闲时间（config 表示和 livy 相关的参数，quota 表示 livy 的 quota）和开启三层模型（spark_conf 表示和 spark 相关的参数），其余参数同理;
 ```
 %%maxcompute_spark
 {
     "config": {
         "livy.server.max.idle.time": "10m"
     },
+    "quota": "XXX",
     "spark_conf": {
         "spark.sql.catalog.odps.enableNamespaceSchema": "true"
     }
