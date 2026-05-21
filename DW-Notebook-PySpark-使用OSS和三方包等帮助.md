@@ -4,6 +4,7 @@
 ```
 %%maxcompute_spark
 {
+    "name": "xxx",
     "config": {
         "cpu": 1,
         "memory": "4096M",
