@@ -147,7 +147,7 @@ pyarrow==17.0.0",
 | --- | --- | --- |
 | `pythonVersion` | 是 | 支持 `3.6`、`3.7`、`3.11`，也支持对应的完整版本号 |
 | `requirements` | 至少提供一种依赖来源 | requirements.txt 格式的多行字符串 |
-| `sources` | 至少提供一种依赖来源 | 高级依赖来源，可以同时提供多个来源 |
+| `sources` | 至少提供一种依赖来源 | 使用已有 requirements Resource 或 Python 项目；单来源可直接传一个对象，多来源再传数组 |
 | `packProject` | 否 | 输出 Resource 所在 Project；不填时使用当前 Project |
 | `packName` | 否 | 输出 Archive Resource 名称；显式指定时必须以 `.tar.gz` 结尾 |
 | `overwrite` | 否 | 同名 Resource 存在时是否覆盖 |
@@ -155,19 +155,80 @@ pyarrow==17.0.0",
 
 不要把打包超时写到 `client_conf.package_timeout_seconds`，该字段会被忽略；请使用 `pack_conf.timeout`。`package` 命令也不会使用 `spark_conf`。
 
-`requirements` 和 `sources` 可以同时填写，二者的依赖会合并到同一个输出包中。一般场景只填写 `requirements` 即可。
+一般场景只使用一种依赖来源：直接填写三方包时使用 `requirements`，引用已有文件或项目时使用单个 `sources` 对象。只有高级组合场景才需要同时填写 `requirements` 和 `sources`，或在 `sources` 中提供数组；所有依赖最终仍会合并到同一个输出包中。
 
-### 3.2 使用多个依赖来源
+### 3.2 使用已有 Resource 打包（单来源优先）
 
-高级场景可以使用 `sources`。DataWorks Magic 提供三个简化类型：
+大多数任务只需要一个依赖来源。单来源时，`sources` 可以直接填写一个对象，不需要为了一个来源再套一层数组。
 
-| type | resource 内容 | 用途 |
-| --- | --- | --- |
-| `inline` | requirements.txt 格式的文本 | 直接填写三方依赖 |
-| `requirements` | `<project>.<resourceName>` | 读取 MaxCompute 中已有的 requirements 文件 |
-| `project` | `<project>.<resourceName>` | 读取 MaxCompute 中的 Python 项目 `.zip` 或 `.tar.gz` |
+常见场景的选择方式如下：
 
-多个 `sources` 会合并到同一次打包任务中，最终只生成一个 `packName` 对应的 Archive Resource：
+| 场景 | 推荐写法 |
+| --- | --- |
+| 直接填写 PyPI 三方包 | 使用 3.1 节的 `pack_conf.requirements` |
+| 已经在 MaxCompute 中上传了 requirements.txt | 使用 `sources.type: "requirements"` |
+| 需要安装自己的 Python 项目 | 使用 `sources.type: "project"` |
+
+这里有两个名字相近但用途不同的字段：
+
+- `pack_conf.requirements`：内容就是直接填写的 requirements 文本，例如 `pandas==2.2.3`。
+- `sources.type: "requirements"`：`resource` 填写 MaxCompute 中已有 requirements 文件的 Resource 名称。
+
+#### 使用 requirements Resource
+
+假设 MaxCompute Project 中已有一个名为 `requirements.txt` 的 FILE Resource，可以这样打包：
+
+```python
+%%maxcompute_spark package
+{
+    "pack_conf": {
+        "pythonVersion": "3.11",
+        "sources": {
+            "type": "requirements",
+            "resource": "<your_project>.requirements.txt"
+        },
+        "packName": "py311-requirements.tar.gz",
+        "overwrite": true,
+        "timeout": "30m"
+    }
+}
+```
+
+`type: "requirements"` 表示读取一个已有的 requirements 文件。`resource` 必须使用 `<project>.<resourceName>` 格式，文件内容遵循 requirements.txt 语法，每个依赖占一行。
+
+#### 使用 Python project Resource
+
+如果需要把自己的 Python 项目连同其依赖一起打包，先将项目上传为 MaxCompute FILE 或 ARCHIVE Resource，然后使用 `type: "project"`：
+
+```python
+%%maxcompute_spark package
+{
+    "pack_conf": {
+        "pythonVersion": "3.11",
+        "sources": {
+            "type": "project",
+            "resource": "<your_project>.my_python_project.tar.gz"
+        },
+        "packName": "py311-project.tar.gz",
+        "overwrite": true,
+        "timeout": "30m"
+    }
+}
+```
+
+项目 Resource 必须是 `.zip` 或 `.tar.gz`，解压后的项目目录中必须包含 `setup.py` 或 `pyproject.toml`。如果真正的项目位于压缩包内的某个子目录，再增加 `subdir`：
+
+```json
+"sources": {
+    "type": "project",
+    "resource": "<your_project>.my_python_project.tar.gz",
+    "subdir": "python"
+}
+```
+
+#### 多来源打包（高级用法）
+
+只有确实需要同时合并多个 requirements 文件或 Python 项目时，才把 `sources` 写成数组。所有来源会在同一个任务中处理，最终只生成一个 `packName` 对应的 Archive Resource：
 
 ```python
 %%maxcompute_spark package
@@ -176,20 +237,14 @@ pyarrow==17.0.0",
         "pythonVersion": "3.11",
         "sources": [
             {
-                "type": "inline",
-                "resource": "requests==2.32.3\nnumpy>=1.26,<2.0"
-            },
-            {
                 "type": "requirements",
                 "resource": "<your_project>.requirements.txt"
             },
             {
                 "type": "project",
-                "resource": "<your_project>.my_python_project.tar.gz",
-                "subdir": "python"
+                "resource": "<your_project>.my_python_project.tar.gz"
             }
         ],
-        "packProject": "<your_project>",
         "packName": "py311-all-deps.tar.gz",
         "overwrite": true,
         "timeout": "1h"
@@ -197,13 +252,7 @@ pyarrow==17.0.0",
 }
 ```
 
-注意：
-
-- `inline.resource` 本质上是 requirements.txt 内容，不同包必须换行；逗号可以用于同一个包的版本范围，例如 `numpy>=1.26,<2.0`。
-- `requirements` 和 `project` 的 `resource` 必须使用 `<project>.<resourceName>` 格式。
-- `project` Resource 必须是 `.zip` 或 `.tar.gz`，目标目录中必须包含 `setup.py` 或 `pyproject.toml`；只有项目位于压缩包子目录中时才需要填写 `subdir`。
-- 多份 requirements 的版本约束以及多个 Python 项目的包名不能互相冲突。
-- 完整的 Livy 类型 `requirements_text`、`requirements_resource`、`project_resource` 仍然兼容，但 Notebook 中推荐使用上述简化类型。
+多个来源中的版本约束和 Python 包名不能互相冲突。直接填写依赖文本时，一般优先使用 3.1 节的顶层 `requirements`；`type: "inline"` 仍然兼容，但通常没有必要使用。完整的 Livy 类型 `requirements_text`、`requirements_resource`、`project_resource` 也继续兼容。
 
 ### 3.3 打包任务使用的 Livy
 
