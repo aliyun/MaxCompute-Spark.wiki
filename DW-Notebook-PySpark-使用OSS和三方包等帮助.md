@@ -1,28 +1,90 @@
-## 一、使用自定义配置（非常重要，设置参数都需要通过该方法，包括livy和spark的参数）
-> 如果执行 %%maxcompute_spark 后提示 dataworks-magic 版本需要升级，请确保升级后再使用以下功能，否则可能不生效！！！
-1. 启动的时候设置 SparkConf，例如设置 livy 最长空闲时间（config 表示和 livy 相关的参数，quota 表示 livy 的 quota）和开启三层模型（spark_conf 表示和 spark 相关的参数），其余参数同理（cpu 和 memory 默认为1核4G）;
+# DataWorks Notebook MaxCompute Spark 使用帮助
+
+> **重要：升级 `dataworks-magic` 是使用本文功能的必要条件，不是可选操作。为了完整使用本文中的配置和 Python 打包功能，请先将 `dataworks-magic` 升级到 `0.1.19.0` 或更高版本，并重新启动 Notebook Kernel。低版本即使能执行 `%%maxcompute_spark`，相关配置也可能不识别或不生效。**
+
+各功能要求的最低版本如下：
+
+| 功能 | dataworks-magic 最低版本 | 说明 |
+| --- | --- | --- |
+| `spark_conf` | `0.1.15.2` | 低于该版本不能使用本文中的 Spark 配置方式 |
+| `livy_server_conf` | `0.1.19.0` | 旧版本使用功能等效的 `config`；`0.1.19.0` 起推荐使用职责更清晰的新名称 `livy_server_conf` |
+| `maxcompute_spark package` | `0.1.19.0` | 低于该版本不支持 Notebook 内的 Python 三方包打包命令 |
+
+因此，使用本文全部功能时，必须满足：`dataworks-magic >= 0.1.19.0`。
+
+可以在 Notebook Python Cell 中确认当前版本：
+
+```python
+import dataworks
+
+print(dataworks.__version__)
 ```
+
+## 一、使用自定义配置
+
+不要跳过版本检查。如果版本不满足上述要求，请先在 DataWorks 个人开发环境中完成升级；升级后必须重新启动 Notebook Kernel，确保当前 Kernel 实际加载的是新版本。
+
+当前 Cell 配置按用途分为以下几部分：
+
+| 配置段 | 用途 |
+| --- | --- |
+| `livy_server_conf` | Livy Server 规格、生命周期和镜像等配置 |
+| `spark_conf` | Spark Driver、Executor 和作业相关配置 |
+| `client_conf` | dataworks-magic 本地等待、重试和日志配置 |
+| `quota` | Livy 使用的 MaxCompute quota |
+
+`livy_server_conf` 专门用于 Livy Server 规格、生命周期和镜像等配置。旧版本使用的 `config` 与它功能等效，两者只是字段名称不同，并不影响 Livy 参数本身的含义。`0.1.19.0` 引入 `livy_server_conf` 这个新名称，是为了让它与 Spark 参数 `spark_conf`、客户端参数 `client_conf` 的职责区分更加清晰、易懂。
+
+为兼容已有 Notebook，当前版本仍然接受旧名称 `config`，但新代码建议统一使用 `livy_server_conf`。如果两者同时出现，以 `livy_server_conf` 为准，`config` 会被忽略。
+
+下面的例子设置 Livy 规格和最长空闲时间，并为 Spark 开启三层模型：
+
+```python
 %%maxcompute_spark
 {
-    "name": "xxx",
-    "config": {
+    "livy_server_conf": {
         "cpu": 1,
         "memory": "4096M",
         "livy.server.max.idle.time": "10m"
     },
-    "quota": "XXX",
+    "quota": "<your_quota>",
     "spark_conf": {
         "spark.sql.catalog.odps.enableNamespaceSchema": "true"
     }
 }
 ```
-2. 如果需要修改conf，只需要重新执行上述代码即可（需要注意的是重启 spark session 会丢失之前的会话状态）
+
+通常不需要手动指定 Livy `name`。`maxcompute_spark` 默认启用 LivyPool，会根据 Project、quota、Livy 配置、Spark 配置及语言等条件复用合适的 Livy 和 Spark Session；没有可复用资源时会自动创建。
+
+重新执行配置后，如果配置与缓存中的 Session 不一致，会申请或复用另一个匹配的 Session。切换 Session 会丢失原 Session 中已经创建的变量、临时视图等运行状态。
+
+其他常用参数：
+
+- `--force`：跳过已有 Session 的缓存匹配，强制申请新的 Session。
+- `--no-use-pool`：关闭 LivyPool，使用旧的 Livy 管理流程；一般不建议使用。
+- `client_conf`：只控制 Notebook 客户端行为，不会作为 Livy 或 Spark 配置提交。例如：
+
+```python
+%%maxcompute_spark
+{
+    "client_conf": {
+        "wait_for_running_timeout_seconds": 900,
+        "livy_session_startup_timeout_seconds": 900,
+        "retry_seconds_to_sleep_list": [5, 10, 15]
+    },
+    "spark_conf": {
+        "spark.executor.instances": "4"
+    }
+}
+```
 
 ## 二、使用 OSS 存储
-1. 配置 OSS 访问参数 (注意：oss_endpoint 必须使用 internal 内网地址，例如：oss-cn-shanghai-internal.aliyuncs.com)
 
-+ **注意：请不要在 Notebook 中设置`spark.hadoop.fs.oss.impl`和`spark.hadoop.fs.AbstractFileSystem.oss.impl`这两个参数，否则可能会导致无法访问 OSS**
-```
+OSS Endpoint 必须使用 internal 内网地址，例如 `oss-cn-shanghai-internal.aliyuncs.com`。
+
+请不要在 Notebook 中设置 `spark.hadoop.fs.oss.impl` 和 `spark.hadoop.fs.AbstractFileSystem.oss.impl`，否则可能导致 OSS 无法访问。
+
+```python
 %%maxcompute_spark
 {
     "spark_conf": {
@@ -35,37 +97,182 @@
 ```
 
 ## 三、使用第三方 Python 包
-1. 打包依赖（推荐使用 pyodps-pack），强烈建议指定 Python 版本为 3.11，因为 Livy Spark Session 默认使用 Python 3.11，保持一致可避免兼容性问题。参考文档：[PySpark Python 版本和依赖支持](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#3-%E5%88%A9%E7%94%A8-pyodps-pack-%E5%BF%AB%E6%8D%B7%E6%89%93%E5%8C%85)
-```
-# 安装 pyodps
-pip install pyodps
-```
-```
-# 准备 requirements.txt，然后打包
-pyodps-pack -r requirements.txt --python-version=3.11 -o <package-name>
-```
-2. 上传包到 MaxCompute Project
-```
--- 在 odpscmd 中执行
-add archive /path/to/<package-name> -f;
-```
-3. 配置 Spark 使用该包
-> 注意：cupid.resources 如果有多个用 , 隔开，PYTHONPATH 如果有多个路径用 : 隔开
-+ **重要说明** cupid.resources 参数的具体效果请参考[数据互通配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)，对 PYTHONPATH 有疑惑请参考[引用自定义 Python 包](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#%E5%BC%95%E7%94%A8%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84python%E5%8C%85)（****当前示例中 PYTHONPATH 带 packages 子目录是因为 pyodps-pack 打包会自动包含该子目录，如果是其他方式请明确你上传的包的目录结构再填写 PYTHONPATH****）
-```
-%%maxcompute_spark
+
+### 3.1 使用 `maxcompute_spark package` 打包（推荐）
+
+`package` 命令会在服务端调用 pyodps-pack，将依赖打成 `.tar.gz`，并直接上传为 MaxCompute Archive Resource，不再需要在 Notebook 本地安装 pyodps、执行 pyodps-pack 或使用 odpscmd 上传。
+
+相比本地 pyodps-pack，DataWorks Notebook 打包更加轻量，不需要用户准备或运行 Docker；受当前 Spark Python 环境限制，目前支持 Python `3.6`、`3.7` 和 `3.11`。
+
+> **注意：不建议默认使用本地 pyodps-pack 打包。pyodps-pack 能够选择其他 Python 版本，只代表可以生成依赖包，不代表该版本能在 MaxCompute Spark 集群上成功运行。如果本地 Python 版本、操作系统、glibc、CPU 架构或底层动态库与 Spark 集群不一致，尤其是依赖中包含 `.so` 文件时，可能在实际运行阶段出现导入失败、动态库缺失或二进制不兼容等错误。除非已经明确确认并复刻 Spark 集群环境，否则建议使用 DataWorks Notebook 支持的 `3.6`、`3.7` 或 `3.11` 版本进行打包。**
+
+建议使用 Python 3.11。当前支持 `3.6`、`3.7` 和 `3.11`，命令会自动选择相应的 Livy 镜像；Python 3.11 对应 Alinux3 镜像。
+
+最简单的用法如下。多个依赖必须使用换行分隔，不能使用逗号或空格分隔：
+
+```python
+%%maxcompute_spark package
 {
-    "spark_conf": {
-        "spark.hadoop.odps.cupid.resources": "<your_project>.<package-name>",
-        "spark.executorEnv.PYTHONPATH": "./<your_project>.<package-name>/packages",
-        "spark.yarn.appMasterEnv.PYTHONPATH": "./<your_project>.<package-name>/packages"
+    "pack_conf": {
+        "pythonVersion": "3.11",
+        "requirements": "requests==2.32.3\nnumpy==1.26.4\npandas==2.2.3\npyarrow==17.0.0",
+        "packName": "py311-deps.tar.gz",
+        "overwrite": true,
+        "timeout": "30m"
     }
 }
 ```
-## 四、使用 JAR 或其他资源包
-1. 上传资源（以 tar.gz 为例）`add archive /path/to/<package-name> -f;`
-2. 配置 Spark 加载资源，多个资源用英文逗号 "," 分隔。
+
+也可以把 requirements 直接写成多行文本，dataworks-magic 会自动处理换行：
+
+```python
+%%maxcompute_spark package
+{
+    "pack_conf": {
+        "pythonVersion": "3.11",
+        "requirements": "requests==2.32.3
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0",
+        "packName": "py311-deps.tar.gz",
+        "overwrite": true,
+        "timeout": "30m"
+    }
+}
 ```
+
+`pack_conf` 字段说明：
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `pythonVersion` | 是 | 支持 `3.6`、`3.7`、`3.11`，也支持对应的完整版本号 |
+| `requirements` | 至少提供一种依赖来源 | requirements.txt 格式的多行字符串 |
+| `sources` | 至少提供一种依赖来源 | 高级依赖来源，可以同时提供多个来源 |
+| `packProject` | 否 | 输出 Resource 所在 Project；不填时使用当前 Project |
+| `packName` | 否 | 输出 Archive Resource 名称；显式指定时必须以 `.tar.gz` 结尾 |
+| `overwrite` | 否 | 同名 Resource 存在时是否覆盖 |
+| `timeout` | 否 | 服务端打包超时，例如 `30m`、`1h` |
+
+不要把打包超时写到 `client_conf.package_timeout_seconds`，该字段会被忽略；请使用 `pack_conf.timeout`。`package` 命令也不会使用 `spark_conf`。
+
+`requirements` 和 `sources` 可以同时填写，二者的依赖会合并到同一个输出包中。一般场景只填写 `requirements` 即可。
+
+### 3.2 使用多个依赖来源
+
+高级场景可以使用 `sources`。DataWorks Magic 提供三个简化类型：
+
+| type | resource 内容 | 用途 |
+| --- | --- | --- |
+| `inline` | requirements.txt 格式的文本 | 直接填写三方依赖 |
+| `requirements` | `<project>.<resourceName>` | 读取 MaxCompute 中已有的 requirements 文件 |
+| `project` | `<project>.<resourceName>` | 读取 MaxCompute 中的 Python 项目 `.zip` 或 `.tar.gz` |
+
+多个 `sources` 会合并到同一次打包任务中，最终只生成一个 `packName` 对应的 Archive Resource：
+
+```python
+%%maxcompute_spark package
+{
+    "pack_conf": {
+        "pythonVersion": "3.11",
+        "sources": [
+            {
+                "type": "inline",
+                "resource": "requests==2.32.3\nnumpy>=1.26,<2.0"
+            },
+            {
+                "type": "requirements",
+                "resource": "<your_project>.requirements.txt"
+            },
+            {
+                "type": "project",
+                "resource": "<your_project>.my_python_project.tar.gz",
+                "subdir": "python"
+            }
+        ],
+        "packProject": "<your_project>",
+        "packName": "py311-all-deps.tar.gz",
+        "overwrite": true,
+        "timeout": "1h"
+    }
+}
+```
+
+注意：
+
+- `inline.resource` 本质上是 requirements.txt 内容，不同包必须换行；逗号可以用于同一个包的版本范围，例如 `numpy>=1.26,<2.0`。
+- `requirements` 和 `project` 的 `resource` 必须使用 `<project>.<resourceName>` 格式。
+- `project` Resource 必须是 `.zip` 或 `.tar.gz`，目标目录中必须包含 `setup.py` 或 `pyproject.toml`；只有项目位于压缩包子目录中时才需要填写 `subdir`。
+- 多份 requirements 的版本约束以及多个 Python 项目的包名不能互相冲突。
+- 完整的 Livy 类型 `requirements_text`、`requirements_resource`、`project_resource` 仍然兼容，但 Notebook 中推荐使用上述简化类型。
+
+### 3.3 打包任务使用的 Livy
+
+默认情况下，`package` 会优先复用同一 Project 下镜像类型匹配的 Running Livy。Python 3.11 只匹配 Alinux3 Livy，Python 3.6/3.7 只匹配非 Alinux3 Livy。
+
+如果没有可复用的 Livy，命令会创建一个 `pydeps-*` Livy。默认不会自动删除新创建或复用的 Livy，以便后续任务继续复用。
+
+如果希望强制创建一次性的临时 Livy，并在打包结束或失败后清理，可使用：
+
+```python
+%%maxcompute_spark package --force
+{
+    "pack_conf": {
+        "pythonVersion": "3.11",
+        "requirements": "requests==2.32.3\nnumpy==1.26.4",
+        "packName": "py311-deps.tar.gz",
+        "overwrite": true,
+        "timeout": "30m"
+    }
+}
+```
+
+打包过程会输出 Livy Logview、任务 ID、进度和目标 Resource；详细日志可以查看对应 Livy Logview 的 Driver stderr。
+
+### 3.4 在 Spark Session 中使用打包结果
+
+打包成功后，将生成的 Archive Resource 配置到 Spark。多个 `cupid.resources` 使用英文逗号分隔，多个 `PYTHONPATH` 使用英文冒号分隔。
+
+pyodps-pack 的依赖位于归档内的 `packages` 子目录，因此配置如下：
+
+```python
+%%maxcompute_spark
+{
+    "spark_conf": {
+        "spark.hadoop.odps.cupid.resources": "<your_project>.py311-deps.tar.gz",
+        "spark.executorEnv.PYTHONPATH": "./<your_project>.py311-deps.tar.gz/packages",
+        "spark.yarn.appMasterEnv.PYTHONPATH": "./<your_project>.py311-deps.tar.gz/packages"
+    }
+}
+```
+
+`cupid.resources` 的具体效果可参考[数据互通配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)，PYTHONPATH 可参考[引用自定义 Python 包](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#%E5%BC%95%E7%94%A8%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84python%E5%8C%85)。如果归档不是由 pyodps-pack 生成，请根据实际目录结构设置 PYTHONPATH。
+
+### 3.5 手工打包（不推荐，仅作为备用方式）
+
+无法使用 `maxcompute_spark package`，并且能够确保本地打包环境与目标 Spark 集群环境一致时，才考虑手工执行：
+
+```bash
+pip install pyodps
+pyodps-pack -r requirements.txt --python-version=3.11 -o py311-deps.tar.gz
+```
+
+然后在 odpscmd 中上传：
+
+```sql
+add archive /path/to/py311-deps.tar.gz -f;
+```
+
+## 四、使用 JAR 或其他资源包
+
+以 tar.gz 为例，在 odpscmd 中上传：
+
+```sql
+add archive /path/to/<package-name> -f;
+```
+
+配置 Spark 加载资源，多个资源使用英文逗号分隔：
+
+```python
 %%maxcompute_spark
 {
     "spark_conf": {
@@ -73,16 +280,24 @@ add archive /path/to/<package-name> -f;
     }
 }
 ```
-✅ 可与 Python 包配置合并使用，都填写在 spark_conf 参数中
+
+该配置可以与 Python 包合并，统一填写在 `spark_conf` 中。
+
 ## 五、高级配置
-1. 指定 Spark 版本，支持的版本包括：
-```
+
+### 5.1 指定 Spark 版本
+
+当前支持的版本包括：
+
+```text
 spark-3.1.1-odps0.47.0
 spark-3.4.2-odps0.48.0（默认）
 spark-3.5.2-odps0.49.0
 ```
-设置方式如下：
-```
+
+具体可用版本以当前 MaxCompute 环境为准。设置方式：
+
+```python
 %%maxcompute_spark
 {
     "spark_conf": {
@@ -90,58 +305,72 @@ spark-3.5.2-odps0.49.0
     }
 }
 ```
-2. 禁用默认的 Python 3.11 环境（如需自定义）
-```
+
+### 5.2 选择 Livy 镜像
+
+Livy 默认启用 Alinux3 镜像和 Python 3.11 环境。如需使用旧 Python 环境，将开关写入 `livy_server_conf`，不要再使用旧文档中的 `spark.hadoop.odps.spark.alinux3.enabled`：
+
+```python
 %%maxcompute_spark
 {
-    "spark_conf": {
-        "spark.hadoop.odps.spark.alinux3.enabled": "false"
+    "livy_server_conf": {
+        "livy.server.image.alinux3.enabled": "false"
     }
 }
 ```
-3. 使用 Matplotlib 绘图：先将 matplotlib 打包并上传（参考[第三部分](https://github.com/aliyun/MaxCompute-Spark/wiki/DW-Notebook-PySpark-%E4%BD%BF%E7%94%A8OSS%E5%92%8C%E4%B8%89%E6%96%B9%E5%8C%85%E7%AD%89%E5%B8%AE%E5%8A%A9#%E4%B8%89%E4%BD%BF%E7%94%A8%E7%AC%AC%E4%B8%89%E6%96%B9-python-%E5%8C%85)），然后在 Notebook 中绘图
-```
+
+Python 依赖包的 Python 版本必须与 Spark Session 实际使用的 Python 版本及系统镜像兼容。
+
+### 5.3 使用 Matplotlib 绘图
+
+先通过第三部分的方法打包并加载 matplotlib，然后在 Notebook 中绘图：
+
+```python
 %%spark
-
-import matplotlib.pyplot as plt
-import io, base64, json
 import matplotlib
-# 非必须
-matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 
-# 必须在此处先创建 figure（关键步骤！）
+matplotlib.use("Agg")
+
 fig = plt.figure()
-
-# 示例绘图
 x = [1, 2, 3, 4]
 y = [20, 22, 19, 23]
 
-plt.plot(x, y, marker='o', linestyle='--', color='b')
+plt.plot(x, y, marker="o", linestyle="--", color="b")
 plt.title("Temperature Change Over Time")
 plt.xlabel("Time")
 plt.ylabel("Temperature")
 
-# 渲染图像到 Notebook（必须使用此命令，为 livy 的魔法命令）
 %matplot plt
 ```
 
-### 六、Livy相关配置
-可以参考 [apache-livy conf](https://github.com/apache/incubator-livy/tree/master/conf) 查看，但是大部分参数都不推荐改动，以下列出可以控制的参数：
-+ `livy.server.access-control.enabled`
-  + **默认** true
-  + **配置说明** 是否开启权限控制，默认开启，不推荐关闭
-+ `livy.server.max.alive.time`
-  + **默认** 3d
-  + **配置说明** livy server 最长存活时间，默认3天，可以修改，单位分别为 s,m,h,d
-+ `livy.server.max.idle.time`
-  + **默认** 1h
-  + **配置说明** livy server 最长空闲时间，默认1小时，超过该时间没有任何 spark session 就会自动关闭，单位同上
-+ `livy.server.session.timeout`
-  + **默认** 12h
-  + **配置说明** spark session 最长空闲时间，默认12小时，超过该时间没有任何 spark 任务执行就会自动关闭，单位同上
-+ `livy.server.session.state-retain.sec`
-  + **默认** 12h
-  + **配置说明** spark session 过期后最长保留时间，默认12小时，关闭后超过该时间没有重启就会彻底销毁，单位同上
-+ `livy.server.session.max-creation`
-  + **默认** 50
-  + **配置说明** 单个 livy server 可以同时存在的 session 数量上线，默认 50 个
+## 六、Livy 相关配置
+
+可以参考 [Apache Livy 配置](https://github.com/apache/incubator-livy/tree/master/conf)，但大部分参数不建议自行修改。以下是当前常用配置：
+
+- `livy.server.access-control.enabled`
+  - 平台默认：`true`
+  - 是否开启权限控制，不建议关闭。
+- `livy.server.max.alive.time`
+  - 默认：`3d`
+  - Livy Server 最长存活时间；设置为 `0` 可关闭该限制。
+- `livy.server.max.alive.session.wait.time`
+  - 默认：`1d`
+  - Livy 达到最长存活时间后，等待现有 Session 和 Python 打包任务结束的最长时间；等待期间不再接收新任务。
+- `livy.server.max.idle.time`
+  - 默认：`1h`
+  - Livy Server 没有 Session 时允许保持空闲的最长时间。
+- `livy.server.session.timeout`
+  - 默认：`1h`
+  - Spark Session 无活动后的超时时间。
+- `livy.server.session.timeout-check.skip-busy`
+  - 默认：`false`
+  - 为 `true` 时，仍有任务运行的 busy Session 不执行空闲超时。
+- `livy.server.session.state-retain.sec`
+  - 默认：`300s`
+  - 已结束 Session 的状态在 Livy 内存中继续保留、供查询的时间；它不是 Session 重启保留时间。
+- `livy.server.session.max-creation`
+  - 默认：`50`
+  - 单个 Livy Server 允许同时创建或存在的 Session 数量上限。
+
+时间参数通常支持 `s`、`m`、`h`、`d`，例如 `30m`、`12h`、`3d`。
