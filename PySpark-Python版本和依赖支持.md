@@ -61,6 +61,10 @@ spark.pyspark.python = ./[替换为目标Project].python-3.7.9-ucs4.tar.gz/pytho
 
 若需要的额外依赖较多且对python版本依赖度较小，可以使用`pyodps-pack` 工具来快速打包，详细打包方式可以参考[制作和使用三方包-PyODPS 0.12.4 文档](https://pyodps.readthedocs.io/zh-cn/latest/pyodps-pack.html)，使用`pyodps-pack`建议安装docker。此处给出打包pandas的具体使用样例（如果需要打包的额外依赖较多，可以使用requirement.txt），当前使用python3.11版本打包（`pyodps-pack`当前只支持3.8到3.14）
 
+如果使用 DataWorks Notebook，也可以直接在 Notebook 中完成 Python 三方包打包，具体请参考 [DataWorks Notebook 使用说明](https://help.aliyun.com/zh/maxcompute/user-guide/dataworks-notebook-usage?spm=a2c4g.11186623.help-menu-search-27797.d_1)。这种方式更加轻量，不需要用户准备或运行 Docker；受当前 Spark Python 环境限制，目前支持 Python `3.6`、`3.7` 和 `3.11`。
+
+> **注意：不建议默认使用本地 pyodps-pack 打包。pyodps-pack 能够选择其他 Python 版本，只代表可以生成依赖包，不代表该版本能在 MaxCompute Spark 集群上成功运行。如果本地 Python 版本、操作系统、glibc、CPU 架构或底层动态库与 Spark 集群不一致，尤其是依赖中包含 `.so` 文件时，可能在实际运行阶段出现导入失败、动态库缺失或二进制不兼容等错误。除非已经明确确认并复刻 Spark 集群环境，否则建议使用 DataWorks Notebook 支持的 `3.6`、`3.7` 或 `3.11` 版本进行打包。**
+
 #### 使用
 
 1. 使用`pyodps-pack`打包
