@@ -159,7 +159,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
 }
 ```
 
-也可以把 requirements 直接写成多行文本，dataworks-magic 会自动处理换行：
+也可以把 requirements 直接写成多行文本，并将后续行缩进到与第一行内容对齐。dataworks-magic 会自动处理换行并去掉每行首尾的缩进空白，因此这些用于排版的空格不会进入最终 requirements 内容：
 
 ```python
 %%maxcompute_spark package
@@ -167,9 +167,9 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
     "pack_conf": {
         "pythonVersion": "3.11",
         "requirements": "requests==2.32.3
-numpy==1.26.4
-pandas==2.2.3
-pyarrow==17.0.0",
+                         numpy==1.26.4
+                         pandas==2.2.3
+                         pyarrow==17.0.0",
         "packName": "py311-deps.tar.gz",
         "overwrite": true,
         "timeout": "30m"
