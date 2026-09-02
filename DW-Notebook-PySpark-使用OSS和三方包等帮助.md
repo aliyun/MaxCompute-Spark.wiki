@@ -106,7 +106,43 @@ OSS Endpoint 必须使用 internal 内网地址，例如 `oss-cn-shanghai-intern
 
 > **注意：不建议默认使用本地 pyodps-pack 打包。pyodps-pack 能够选择其他 Python 版本，只代表可以生成依赖包，不代表该版本能在 MaxCompute Spark 集群上成功运行。如果本地 Python 版本、操作系统、glibc、CPU 架构或底层动态库与 Spark 集群不一致，尤其是依赖中包含 `.so` 文件时，可能在实际运行阶段出现导入失败、动态库缺失或二进制不兼容等错误。除非已经明确确认并复刻 Spark 集群环境，否则建议使用 DataWorks Notebook 支持的 `3.6`、`3.7` 或 `3.11` 版本进行打包。**
 
-建议使用 Python 3.11。当前支持 `3.6`、`3.7` 和 `3.11`，命令会自动选择相应的 Livy 镜像；Python 3.11 对应 Alinux3 镜像。
+建议使用 Python 3.11。当前支持 `3.6`、`3.7` 和 `3.11`，命令会自动为打包任务选择相应的 Livy 镜像；Python 3.11 对应 Alinux3 镜像。
+
+> **最重要的兼容要求：`pack_conf.pythonVersion` 必须与最终运行 Spark Session 所使用的 Python 版本一致。`package` 命令只决定使用哪个 Python 版本打包依赖，不会自动切换后续 Spark Session 的 Python 环境。版本不一致时，即使打包成功，也可能在 Spark Driver 或 Executor 中出现无法导入、动态库不兼容等运行时错误。**
+
+Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下：
+
+| 打包时的 `pythonVersion` | 最终 Spark Python | Spark Session 需要的版本配置 |
+| --- | --- | --- |
+| `3.11` | 默认 Python 3.11 | 不需要切换 Python 环境 |
+| `3.6` | Python 3.6.8 | 设置 `spark.hadoop.odps.spark.alinux3.enabled=false`；非 Alinux3 环境默认使用 Python 3.6.8，无需设置其他 Python 环境参数 |
+| `3.7` | Python 3.7.9 | 设置 `spark.hadoop.odps.spark.alinux3.enabled=false`、`spark.hadoop.odps.cupid.resources=public.python-3.7.9-ucs4.tar.gz`、`spark.pyspark.python=./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3` |
+
+使用 Python 3.6.8 时，启动最终 Spark Session 至少需要：
+
+```python
+%%maxcompute_spark
+{
+    "spark_conf": {
+        "spark.hadoop.odps.spark.alinux3.enabled": "false"
+    }
+}
+```
+
+使用 Python 3.7.9 时，启动最终 Spark Session 需要：
+
+```python
+%%maxcompute_spark
+{
+    "spark_conf": {
+        "spark.hadoop.odps.spark.alinux3.enabled": "false",
+        "spark.hadoop.odps.cupid.resources": "public.python-3.7.9-ucs4.tar.gz",
+        "spark.pyspark.python": "./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3"
+    }
+}
+```
+
+更多 Python 环境参数请参考 [PySpark Python 版本和依赖支持](https://help.aliyun.com/zh/maxcompute/user-guide/pyspark-python-version-and-dependencies#204b64f2c212w)。加载本次打包生成的依赖 Resource 时，还需要按 3.4 节配置 `cupid.resources` 和 `PYTHONPATH`。
 
 最简单的用法如下。多个依赖必须使用换行分隔，不能使用逗号或空格分隔：
 
@@ -279,7 +315,7 @@ pyarrow==17.0.0",
 
 ### 3.4 在 Spark Session 中使用打包结果
 
-打包成功后，将生成的 Archive Resource 配置到 Spark。多个 `cupid.resources` 使用英文逗号分隔，多个 `PYTHONPATH` 使用英文冒号分隔。
+打包成功后，将生成的 Archive Resource 配置到 Spark。下面是 Notebook 默认 Python 3.11 的配置示例。多个 `cupid.resources` 使用英文逗号分隔，多个 `PYTHONPATH` 使用英文冒号分隔。
 
 pyodps-pack 的依赖位于归档内的 `packages` 子目录，因此配置如下：
 
@@ -293,6 +329,31 @@ pyodps-pack 的依赖位于归档内的 `packages` 子目录，因此配置如�
     }
 }
 ```
+
+如果打包时使用 `pythonVersion: "3.6"`，最终 Spark Session 还必须在上述 `spark_conf` 中增加：
+
+```json
+"spark.hadoop.odps.spark.alinux3.enabled": "false"
+```
+
+非 Alinux3 环境默认使用 Python 3.6.8，除加载打包产物所需的 `cupid.resources` 和 `PYTHONPATH` 外，无需设置其他 Python 环境参数。
+
+如果打包时使用 `pythonVersion: "3.7"`，公共 Python 3.7.9 环境和本次生成的依赖包都需要加载，完整示例如下：
+
+```python
+%%maxcompute_spark
+{
+    "spark_conf": {
+        "spark.hadoop.odps.spark.alinux3.enabled": "false",
+        "spark.hadoop.odps.cupid.resources": "public.python-3.7.9-ucs4.tar.gz,<your_project>.py37-deps.tar.gz",
+        "spark.pyspark.python": "./public.python-3.7.9-ucs4.tar.gz/python-3.7.9-ucs4/bin/python3",
+        "spark.executorEnv.PYTHONPATH": "./<your_project>.py37-deps.tar.gz/packages",
+        "spark.yarn.appMasterEnv.PYTHONPATH": "./<your_project>.py37-deps.tar.gz/packages"
+    }
+}
+```
+
+这里不能只保留其中一个 `cupid.resources`：`public.python-3.7.9-ucs4.tar.gz` 提供 Python 3.7.9 运行环境，`<your_project>.py37-deps.tar.gz` 提供本次打包的三方依赖。
 
 `cupid.resources` 的具体效果可参考[数据互通配置](https://github.com/aliyun/MaxCompute-Spark/wiki/%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE#maxcompute%E6%95%B0%E6%8D%AE%E4%BA%92%E9%80%9A%E9%85%8D%E7%BD%AE)，PYTHONPATH 可参考[引用自定义 Python 包](https://github.com/aliyun/MaxCompute-Spark/wiki/PySpark-Python%E7%89%88%E6%9C%AC%E5%92%8C%E4%BE%9D%E8%B5%96%E6%94%AF%E6%8C%81#%E5%BC%95%E7%94%A8%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84python%E5%8C%85)。如果归档不是由 pyodps-pack 生成，请根据实际目录结构设置 PYTHONPATH。
 
@@ -355,20 +416,13 @@ spark-3.5.2-odps0.49.0
 }
 ```
 
-### 5.2 选择 Livy 镜像
+### 5.2 选择 Spark Python 环境
 
-Livy 默认启用 Alinux3 镜像和 Python 3.11 环境。如需使用旧 Python 环境，将开关写入 `livy_server_conf`，不要再使用旧文档中的 `spark.hadoop.odps.spark.alinux3.enabled`：
+Notebook 中 Spark 默认使用 Python 3.11。切换到 Python 3.6.8 或 Python 3.7.9 时，需要在 `spark_conf` 中设置 `spark.hadoop.odps.spark.alinux3.enabled=false`；Python 3.7.9 还需要加载 `public.python-3.7.9-ucs4.tar.gz` 并设置 `spark.pyspark.python`。完整配置见 3.1 和 3.4 节。
 
-```python
-%%maxcompute_spark
-{
-    "livy_server_conf": {
-        "livy.server.image.alinux3.enabled": "false"
-    }
-}
-```
+`livy_server_conf` 管理的是 Livy Server 参数，不能替代 Spark Python 环境切换所需的 `spark_conf`。打包使用的 `pack_conf.pythonVersion`、Spark Session 实际使用的 Python 版本和依赖包二进制环境必须保持一致。
 
-Python 依赖包的 Python 版本必须与 Spark Session 实际使用的 Python 版本及系统镜像兼容。
+更多说明请参考 [PySpark Python 版本和依赖支持](https://help.aliyun.com/zh/maxcompute/user-guide/pyspark-python-version-and-dependencies#204b64f2c212w)。
 
 ### 5.3 使用 Matplotlib 绘图
 
