@@ -1,5 +1,3 @@
-# DataWorks Notebook MaxCompute Spark 使用帮助
-
 > **重要：升级 `dataworks-magic` 是使用本文功能的必要条件，不是可选操作。为了完整使用本文中的配置和 Python 打包功能，请先将 `dataworks-magic` 升级到 `0.1.19.0` 或更高版本，并重新启动 Notebook Kernel。低版本即使能执行 `%%maxcompute_spark`，相关配置也可能不识别或不生效。**
 
 各功能要求的最低版本如下：
