@@ -152,9 +152,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
     "pack_conf": {
         "pythonVersion": "3.11",
         "requirements": "requests==2.32.3\nnumpy==1.26.4\npandas==2.2.3\npyarrow==17.0.0",
-        "packName": "py311-deps.tar.gz",
-        "overwrite": true,
-        "timeout": "30m"
+        "packName": "py311-deps.tar.gz"
     }
 }
 ```
@@ -170,9 +168,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
                          numpy==1.26.4
                          pandas==2.2.3
                          pyarrow==17.0.0",
-        "packName": "py311-deps.tar.gz",
-        "overwrite": true,
-        "timeout": "30m"
+        "packName": "py311-deps.tar.gz"
     }
 }
 ```
@@ -184,12 +180,20 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
 | `pythonVersion` | 是 | 支持 `3.6`、`3.7`、`3.11`，也支持对应的完整版本号 |
 | `requirements` | 至少提供一种依赖来源 | requirements.txt 格式的多行字符串 |
 | `sources` | 至少提供一种依赖来源 | 使用已有 requirements Resource 或 Python 项目；单来源可直接传一个对象，多来源再传数组 |
-| `packProject` | 否 | 输出 Resource 所在 Project；不填时使用当前 Project |
-| `packName` | 否 | 输出 Archive Resource 名称；显式指定时必须以 `.tar.gz` 结尾 |
-| `overwrite` | 否 | 同名 Resource 存在时是否覆盖 |
-| `timeout` | 否 | 服务端打包超时，例如 `30m`、`1h` |
+| `packProject` | 否 | 打包产物上传到的 MaxCompute Project；不填时使用当前 DataWorks 计算资源对应的 MaxCompute Project |
+| `packName` | 否 | 输出 Archive Resource 名称；不填时自动生成并打印在日志中，显式指定时必须以 `.tar.gz` 结尾 |
+| `overwrite` | 否 | 是否覆盖同名 Resource；默认覆盖，通常无需填写 |
+| `timeout` | 否 | 服务端打包超时；默认 `1h`，预计耗时超过 1 小时时再显式设置，例如 `2h` |
 
-不要把打包超时写到 `client_conf.package_timeout_seconds`，该字段会被忽略；请使用 `pack_conf.timeout`。`package` 命令也不会使用 `spark_conf`。
+`packProject` 决定打包产物上传到哪个 MaxCompute Project。不填写时，默认使用当前 DataWorks 计算资源对应的 MaxCompute Project。
+
+`packName` 不填写时会自动生成，生成的名称会打印在打包日志中。建议显式指定一个以 `.tar.gz` 结尾的名称，便于后续引用打包产物以及使用同一个名称重新打包。
+
+`overwrite` 主要用于使用相同的 `packName` 重新打包。上传时默认覆盖同名 Resource，一般无需显式填写。
+
+`timeout` 默认是 `1h`。只有预计打包时间超过 1 小时时才需要显式配置，例如 `"timeout": "2h"`。
+
+不要把打包超时写到 `client_conf.package_timeout_seconds`，该字段会被忽略；服务端打包超时只能通过 `pack_conf.timeout` 设置。`package` 命令也不会使用 `spark_conf`。
 
 一般场景只使用一种依赖来源：直接填写三方包时使用 `requirements`，引用已有文件或项目时使用单个 `sources` 对象。只有高级组合场景才需要同时填写 `requirements` 和 `sources`，或在 `sources` 中提供数组；所有依赖最终仍会合并到同一个输出包中。
 
@@ -223,9 +227,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
             "type": "requirements",
             "resource": "<your_project>.requirements.txt"
         },
-        "packName": "py311-requirements.tar.gz",
-        "overwrite": true,
-        "timeout": "30m"
+        "packName": "py311-requirements.tar.gz"
     }
 }
 ```
@@ -245,9 +247,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
             "type": "project",
             "resource": "<your_project>.my_python_project.tar.gz"
         },
-        "packName": "py311-project.tar.gz",
-        "overwrite": true,
-        "timeout": "30m"
+        "packName": "py311-project.tar.gz"
     }
 }
 ```
@@ -281,9 +281,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
                 "resource": "<your_project>.my_python_project.tar.gz"
             }
         ],
-        "packName": "py311-all-deps.tar.gz",
-        "overwrite": true,
-        "timeout": "1h"
+        "packName": "py311-all-deps.tar.gz"
     }
 }
 ```
@@ -304,9 +302,7 @@ Notebook 中 Spark 默认使用 Python 3.11。不同版本的对应关系如下�
     "pack_conf": {
         "pythonVersion": "3.11",
         "requirements": "requests==2.32.3\nnumpy==1.26.4",
-        "packName": "py311-deps.tar.gz",
-        "overwrite": true,
-        "timeout": "30m"
+        "packName": "py311-deps.tar.gz"
     }
 }
 ```
